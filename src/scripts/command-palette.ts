@@ -66,7 +66,7 @@ if (dialog && input && resultsEl) {
   function render(list: SearchItem[], query: string) {
     current = list;
     if (!list.length) {
-      resultsEl!.innerHTML = `<div class="command-empty"><span class="mono">NO MATCH</span><p>没有找到「${escapeHtml(query)}」相关的内容。</p><a class="link-arrow" href="/ask/">直接问问 RAG 助手 →</a></div>`;
+      resultsEl!.innerHTML = `<div class="command-empty"><span class="mono">NO MATCH</span><p>没有找到「${escapeHtml(query)}」相关的内容。</p><a class="link-arrow" href="/ask/">打开 RAG 问答示例 →</a></div>`;
       return;
     }
     activeIndex = Math.min(activeIndex, list.length - 1);

@@ -1,7 +1,7 @@
 {
-  "name": "稳稳C9 · Field Notes & AI Lab",
+  "name": "稳稳C9 的博客",
   "short_name": "稳稳C9",
-  "description": "稳稳C9 的个人品牌站：AI 实验室、RAG 简历、研究笔记与深圳骑行地图。",
+  "description": "稳稳C9 的个人博客：记录文章、骑行与一些互动示例。",
   "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",

@@ -51,7 +51,7 @@ export const categoryColors: Record<string, { bg: string; fg: string }> = {
   "AI 工程": { bg: "#ffe0d6", fg: "#a53d1f" },
   工作流: { bg: "#dff5c7", fg: "#336111" },
   城市骑行: { bg: "#d8f1ee", fg: "#0f5c58" },
-  造物笔记: { bg: "#f4e7c3", fg: "#6f4a08" },
+  建站记录: { bg: "#f4e7c3", fg: "#6f4a08" },
   设计工程: { bg: "#e9dcff", fg: "#5a2ca0" },
 };
 

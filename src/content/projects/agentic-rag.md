@@ -1,15 +1,15 @@
 ---
-title: "Agentic RAG 工作流"
+title: "Agentic RAG 工作流笔记"
 subtitle: "让检索学会查、想、再查"
 description: "从单轮检索到带路由、改写、多跳检索与自我反思的工作流：先保证可观测与可停止，再谈自治。"
 year: "2026"
-role: "工作流设计 · 评估方案 · 技术写作"
+role: "文章整理"
 category: "AI 工程"
 tags: ["Agentic RAG", "工作流", "评估", "ReAct"]
 cover: "/covers/agentic-rag.jpg"
 accent: "coral"
 order: 2
-status: "方法论文档"
+status: "示例笔记"
 metrics:
   - value: "4"
     label: "新增决策环节"
@@ -45,4 +45,3 @@ metrics:
 ## 相关文章
 
 完整的拆解写在博客文章 [《Agentic RAG：让检索学会「查、想、再查」》](/blog/agentic-rag/)。
-

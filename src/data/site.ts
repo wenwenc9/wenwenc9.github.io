@@ -2,23 +2,23 @@ export const SITE = {
   name: "稳稳C9",
   handle: "@wenwenc9",
   brandMark: "W",
-  brandSub: "Field Notes & AI Lab",
-  title: "稳稳C9 · 把想法做成会呼吸的界面",
+  brandSub: "记录与随想",
+  title: "稳稳C9 的博客",
   description:
-    "稳稳C9 的个人实验室：RAG 简历与案例检索、JEPA 世界模型笔记、ComfyUI 工作台、深圳骑行地图，以及持续生长的作品档案。",
+    "稳稳C9 的个人博客：记录技术笔记、深圳骑行路线、一些折腾，以及几个可以直接动手玩的互动示例。",
   url: "https://wenwenc9.github.io",
   github: "https://github.com/wenwenc9",
   repo: "https://github.com/wenwenc9/wenwenc9.github.io",
   locale: "zh-CN",
-  keywords: ["稳稳C9", "wenwenc9", "RAG", "JEPA", "ComfyUI", "深圳骑行", "个人博客", "AI 实验室"],
+  keywords: ["稳稳C9", "wenwenc9", "个人博客", "技术笔记", "深圳骑行", "RAG", "JEPA", "ComfyUI"],
 } as const;
 
 export const NAV = [
   { label: "首页", href: "/", key: "home" },
-  { label: "作品", href: "/work/", key: "work" },
   { label: "文章", href: "/blog/", key: "blog" },
   { label: "骑行", href: "/cycling/", key: "cycling" },
-  { label: "实验室", href: "/lab/", key: "lab" },
+  { label: "互动", href: "/lab/", key: "lab" },
+  { label: "简历", href: "/work/", key: "work" },
   { label: "关于", href: "/about/", key: "about" },
 ] as const;
 

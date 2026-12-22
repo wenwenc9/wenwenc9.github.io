@@ -155,7 +155,7 @@ function initAsk(form: HTMLFormElement, input: HTMLInputElement, messages: HTMLE
 
     if (!top || score < 8.5) {
       return {
-        html: `<p><strong>这个问题知识库里没有足够的信息，我不能编造答案。</strong></p><p>目前我熟悉的范围是：稳稳的个人档案与项目、RAG / Agentic RAG、JEPA、ComfyUI、深圳骑行路线，以及博客改造复盘。你可以换一种问法，或直接去 <a href="/about/" style="text-decoration:underline">关于页</a> / <a href="/work/" style="text-decoration:underline">作品页</a> 看看。</p>`,
+        html: `<p><strong>这个问题知识库里没有足够的信息，我不能编造答案。</strong></p><p>当前示例知识库的范围是：博客简介与示例项目、RAG / Agentic RAG、JEPA、ComfyUI、深圳骑行路线，以及博客改造复盘。你可以换一种问法，或直接去 <a href="/about/" style="text-decoration:underline">关于页</a> / <a href="/work/" style="text-decoration:underline">简历与示例页</a> 看看。</p>`,
         sources: [],
       };
     }

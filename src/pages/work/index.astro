@@ -7,21 +7,20 @@ const projects = await getProjects();
 ---
 
 <BaseLayout
-  title="作品"
-  description="稳稳C9 的作品集：RAG 简历、Agentic RAG 工作流、ComfyUI 实验室、JEPA 世界模型、深圳骑行地图与这个博客本身。"
+  title="简历与示例"
+  description="示例简历与项目页面，用来展示博客的页面形式；目前不代表真实工作履历。"
   navKey="work"
 >
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow" data-reveal>SELECTED WORK · 2024—2026</span>
-      <h1 data-reveal style="--reveal-delay:70ms">把想法做成<br /><em>能点、能玩、能看</em>的东西。</h1>
+      <span class="eyebrow" data-reveal>简历与示例</span>
+      <h1 data-reveal style="--reveal-delay:70ms">简历与项目<br /><em>（示例内容）</em></h1>
       <p data-reveal style="--reveal-delay:140ms">
-        这里是我最近在折腾的六个项目：有把「关于我」做成检索系统的 RAG 简历，有给 Agent 装上检索反思循环的工作流，有可以实时调参的 JEPA 与 ComfyUI 实验室，也有用两个轮子重新丈量深圳的骑行地图。
+        这一页放的是示例简历和几个项目/互动页面的说明，用来展示博客的形式，<strong>不代表真实工作履历</strong>。后续会按实际情况替换成真实内容。
       </p>
       <div class="page-hero__rule" data-reveal style="--reveal-delay:210ms">
-        <span>06 PROJECTS</span>
-        <span>AI APPLICATIONS · WORLD MODELS · VISUAL WORKFLOWS · CYCLING</span>
-        <span>2024 — 2026</span>
+        <span>{String(projects.length).padStart(2, "0")} 个示例页面</span>
+        <span>示例内容 · 待替换</span>
       </div>
     </div>
   </section>
@@ -42,10 +41,10 @@ const projects = await getProjects();
     <div class="container">
       <div class="article-cta" data-reveal>
         <div>
-          <strong>想聊聊其中某个项目，或者一起做点新东西？</strong>
-          <span>可以先让 RAG 助手替你翻一遍我的简历与案例，再决定从哪聊起。</span>
+          <strong>想看看检索问答长什么样？</strong>
+          <span>可以打开 RAG 简历问答示例，里面用的是一份示例知识库，回答会附带来源，不确定时也会直接说不知道。</span>
         </div>
-        <a class="btn btn--ink" href="/ask/">问问我的 RAG 助手 <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ink" href="/ask/">打开问答示例 <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

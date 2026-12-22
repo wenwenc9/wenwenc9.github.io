@@ -3,15 +3,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="实验室"
-  description="稳稳C9 的 AI 实验室：拖拽 JEPA 遮挡块观察表征预测误差，或在 ComfyUI 节点工作台里连接节点、调提示词、生成示例图。"
+  title="互动页面"
+  description="稳稳C9 的几个互动示例：JEPA 遮挡小实验、ComfyUI 节点工作台，以及 RAG 简历问答示例。"
   navKey="lab"
 >
   <section class="lab-page-hero">
     <div class="container">
-      <span class="eyebrow">FIELD LAB · INTERACTIVE PLAYGROUND</span>
-      <h1>不只是读，<em>动手玩一遍。</em></h1>
-      <p>把论文和工作流拆成可以点、可以拖、可以立刻看到反馈的小实验。下面两个实验都在浏览器内运行，不需要 GPU，也不需要 API Key。</p>
+      <span class="eyebrow">互动页面</span>
+      <h1>几个可以直接玩的小页面。</h1>
+      <p>把一些技术概念拆成可以点、可以拖的小实验。下面三个页面都在浏览器内运行，不需要 GPU，也不需要 API Key。</p>
       <div class="lab-note">
         <b>先说明</b>
         <span>JEPA 损失曲线与 ComfyUI 出图均为<strong>前端教学模拟</strong>，用来建立直觉，不代表真实模型权重或本地 ComfyUI 的生成结果。</span>
@@ -23,29 +23,29 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <div class="container">
       <div class="lab-grid">
         <a class="lab-card lab-card--cobalt" href="#jepa" data-reveal>
-          <div class="lab-card__top"><span>EXPERIMENT 01 / WORLD MODEL</span><span class="chip">浏览器内</span></div>
+          <div class="lab-card__top"><span>互动 01 / 遮挡实验</span><span class="chip">浏览器内</span></div>
           <div class="lab-card__glyph">JEPA</div>
-          <h2>遮挡一块，预测它的表征</h2>
-          <p>拖拽选择目标块，只给模型看上下文。改变遮挡比例与块大小，观察预测误差如何变化。</p>
+          <h2>JEPA 遮挡小实验</h2>
+          <p>拖拽选择目标块，观察上下文与目标之间的误差如何随遮挡变化。曲线为教学模拟，不是真实训练结果。</p>
           <div class="lab-card__list"><span>12×12 网格</span><span>上下文 / 目标</span><span>误差曲线</span></div>
           <span class="lab-card__cta">开始实验 <span aria-hidden="true">↓</span></span>
         </a>
         <a class="lab-card lab-card--coral" href="#comfy" data-reveal style="--reveal-delay:80ms">
-          <div class="lab-card__top"><span>EXPERIMENT 02 / VISUAL WORKFLOW</span><span class="chip">浏览器内</span></div>
+          <div class="lab-card__top"><span>互动 02 / 节点工作台</span><span class="chip">浏览器内</span></div>
           <div class="lab-card__glyph">FLOW</div>
-          <h2>搭一张会出图的节点图</h2>
-          <p>从左侧添加节点，点击端口连线，在检查器里改提示词与采样参数，然后运行一次示例生成。</p>
+          <h2>ComfyUI 节点工作台</h2>
+          <p>从左侧添加节点，点击端口连线，在检查器里改提示词与采样参数，然后运行一次示例生成。出图是确定性示意画作。</p>
           <div class="lab-card__list"><span>6 类节点</span><span>可拖拽</span><span>4 条配方</span></div>
           <span class="lab-card__cta">打开工作台 <span aria-hidden="true">↓</span></span>
         </a>
         <a class="lab-card lab-card--wide" href="/ask/" data-reveal>
           <div class="lab-card__glyph">ASK</div>
           <div class="lab-card__body">
-            <div class="lab-card__top"><span>EXPERIMENT 03 / RETRIEVAL</span><span class="chip">带引用回答</span></div>
-            <h2>RAG 简历助手：直接追问「稳稳C9」</h2>
-            <p>在浏览器内对个人知识库做分词检索与打分，每条回答都带可点击的来源引用；知识库没有的问题会明确说不知道。</p>
+            <div class="lab-card__top"><span>互动 03 / 检索问答</span><span class="chip">带来源引用</span></div>
+            <h2>RAG 简历问答（示例）</h2>
+            <p>用一份示例知识库演示浏览器内的分词、打分与引用。回答不是大模型生成，知识库里没有的内容会明确说不知道。</p>
           </div>
-          <span class="lab-card__cta">去问一个 →</span>
+          <span class="lab-card__cta">打开示例 →</span>
         </a>
       </div>
     </div>
@@ -55,7 +55,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <div class="container">
       <div class="section-head" data-reveal>
         <div>
-          <span class="eyebrow">EXPERIMENT 01 · JEPA PLAYGROUND</span>
+          <span class="eyebrow">互动 01 · JEPA 小实验</span>
           <h2>在表征空间里预测，<em>而不是补像素。</em></h2>
         </div>
         <p>I-JEPA 的核心直觉：遮住目标块，让上下文编码器与预测器去预测目标块在<strong>表征空间</strong>里的表示。这里用一个 12×12 的示意网格模拟这个过程。</p>
@@ -157,7 +157,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <div class="container">
       <div class="section-head" data-reveal>
         <div>
-          <span class="eyebrow">EXPERIMENT 02 · COMFYUI PLAYGROUND</span>
+          <span class="eyebrow">互动 02 · ComfyUI 工作台</span>
           <h2>把节点图讲清楚，<em>再动手调一遍。</em></h2>
         </div>
         <p>添加节点、拖动摆放、点击端口连线，然后在右侧选一个节点调参数并运行。这里生成的是确定性的示意画作，真正出图仍请使用本地 ComfyUI。</p>

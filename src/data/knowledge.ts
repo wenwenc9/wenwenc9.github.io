@@ -4,7 +4,7 @@ export interface KnowledgeDoc {
   id: string;
   title: string;
   source: string;
-  category: "个人" | "项目" | "文章" | "骑行" | "实验室";
+  category: "个人" | "项目" | "文章" | "骑行" | "互动";
   href: string;
   tags: string[];
   summary: string;
@@ -37,38 +37,38 @@ const routeDocs: KnowledgeDoc[] = cyclingRoutes.map((route) => ({
 export const knowledgeBase: KnowledgeDoc[] = [
   {
     id: "profile",
-    title: "关于稳稳 / wenwenc9",
-    source: "个人档案",
+    title: "关于这个博客 / 稳稳C9",
+    source: "博客简介",
     category: "个人",
     href: "/about/",
-    tags: ["个人", "简介", "稳稳", "wenwenc9", "联系", "做什么", "定位", "博客"],
-    summary: "稳稳C9 的个人实验室：记录 AI 应用、世界模型、视觉工作流与城市骑行。",
+    tags: ["个人", "简介", "稳稳", "wenwenc9", "联系", "博客", "示例"],
+    summary: "稳稳C9 的个人博客：记录文章、骑行和一些折腾。",
     points: [
-      "身份：稳稳C9（GitHub / 全网 @wenwenc9），一个把想法做成可交互作品的人。",
-      "关注方向：RAG 应用、JEPA 世界模型、ComfyUI 视觉工作流、可交互网页与城市骑行。",
-      "这个站本身也是作品：Astro 7 自研设计系统，带可检索的 RAG 简历、JEPA 交互实验室、骑行地图与 ComfyUI 工作台。",
-      "联系：GitHub github.com/wenwenc9；微信二维码在每页页脚（当前为占位图，上线前替换）。",
+      "这个站是稳稳C9 的个人博客，用 Astro 搭建，主要放文章、骑行路线和几个互动示例。",
+      "站内的简历、项目页与部分骑行内容目前是示例内容，不代表真实履历。",
+      "互动页面包括 RAG 简历问答示例、JEPA 遮挡小实验与 ComfyUI 节点工作台，都是浏览器内演示。",
+      "联系：GitHub github.com/wenwenc9；微信二维码在每页页脚（当前为占位图）。",
     ],
     answer:
-      "我是**稳稳C9（@wenwenc9）**，一个喜欢把想法做成「能点、能玩、能看」的作品的人。我的主线是 AI 应用（RAG）、世界模型（JEPA）、ComfyUI 视觉工作流，以及用交互地图记录深圳骑行。这个站本身就是一份作品集：你可以直接在这里用 RAG 搜我的简历与案例、在实验室里玩 JEPA 与 ComfyUI、或者翻我的骑行地图。",
+      "这里是**稳稳C9 的个人博客**，记录文章、骑行和一些折腾。站内目前有几个互动示例：RAG 简历问答、JEPA 遮挡小实验和 ComfyUI 节点工作台；简历与部分内容为示例，不代表真实履历。",
   },
   {
     id: "rag-resume",
-    title: "RAG 简历 · 把「关于我」做成可检索系统",
-    source: "作品 / rag-resume",
+    title: "RAG 简历问答（示例）· 纯前端检索演示",
+    source: "示例 / rag-resume",
     category: "项目",
     href: "/work/rag-resume/",
-    tags: ["RAG", "简历", "检索", "项目", "作品", "本地检索", "Bigram", "IDF", "来源引用", "TypeScript"],
-    summary: "一个在浏览器内完成分词、字段加权、IDF 打分与来源引用的 RAG 简历演示；知识库没有的内容会明确拒答。",
+    tags: ["RAG", "简历", "检索", "示例", "本地检索", "Bigram", "IDF", "来源引用", "TypeScript"],
+    summary: "一个在浏览器内完成分词、字段加权、IDF 打分与来源引用的 RAG 简历问答示例；知识库没有的内容会明确拒答。",
     points: [
-      "问题：传统简历是静态 PDF，招聘方和合作者很难快速确认「做过什么、怎么做的、结果如何」。",
+      "这是一个示例：用一份示例知识库展示「可检索、可追溯」的问答形式，不代表真实简历。",
       "当前演示方案：知识库结构化 → 中文二元组 / 英文词元分词 → 字段加权 + IDF 打分 → 相关性门控 → Top-K 证据组装 → 带来源的模板回答。",
       "关键设计：每条结论附可点击来源；低相关度时明确说「知识库没有足够信息」，不编造；纯前端运行，不调用外部 LLM API。",
       "评估与后续：当前是可复现的确定性检索演示；生产版计划接入 embedding、BM25、Rerank、LLM 与 RAGAS 评估（42 条问题集为计划/示例数据）。",
       "可体验：/ask/ 是纯前端演示版，检索与回答都在浏览器内完成；生产版可替换为真实向量库与 LLM API，引用协议保持不变。",
     ],
     answer:
-      "**RAG 简历**是把这个站变成「可检索的个人档案」的作品。当前 `/ask/` 演示版在浏览器内完成：把知识库切成结构化条目，对中文二元组与英文词元做字段加权和 IDF 打分，再经过相关性门控、Top-K 证据组装，生成带来源的模板回答。设计上最在意两件事：**每条结论都能点回来源**，以及**知识库没有时敢于说不知道**。这个演示版不调用 LLM 或向量库；生产版计划接入 embedding、BM25、Rerank 与 LLM，并用 RAGAS 的 faithfulness、context precision 等指标复测。",
+      "**RAG 简历问答（示例）** 是一个纯前端检索演示，用一份示例知识库展示流程：把知识库切成结构化条目，对中文二元组与英文词元做字段加权和 IDF 打分，再经过相关性门控、Top-K 证据组装，生成带来源的模板回答。它不调用 LLM 或向量库，回答不是大模型生成；知识库里没有的内容会明确拒答。",
   },
   {
     id: "agentic-rag",
@@ -110,24 +110,24 @@ export const knowledgeBase: KnowledgeDoc[] = [
   {
     id: "comfyui",
     title: "ComfyUI 工作台 · 节点式视觉工作流",
-    source: "作品 / comfyui-lab",
-    category: "实验室",
+    source: "示例 / comfyui-lab",
+    category: "互动",
     href: "/lab/",
     tags: ["ComfyUI", "工作流", "节点", "文生图", "图生图", "局部重绘", "LoRA", "Flux", "SDXL", "ControlNet", "实验", "视觉"],
-    summary: "把 ComfyUI 的节点图讲清楚：从文生图到局部重绘、参考图一致性、放大修复的四条配方，以及一个可交互的节点实验台。",
+    summary: "把 ComfyUI 的节点图讲清楚：从文生图到局部重绘、参考图一致性、放大修复的四条配方，以及一个可交互的节点工作台。",
     points: [
       "文生图基础链：Load Checkpoint → CLIP Text Encode（正向/负向）→ Empty Latent → KSampler → VAE Decode → Save Image。",
       "KSampler 关键参数：steps、cfg、sampler_name、scheduler、seed、denoise；示例起步：steps 28、cfg 5.5（Flux 可用 1.0–3.5）、denoise 1.0。",
       "四条常用配方：文生图、图生图（denoise 0.35–0.65）、局部重绘（VAE Encode for Inpaint + 蒙版 + denoise 0.75 左右）、放大修复（Latent Upscale + 二次采样 denoise 0.4）。",
       "工作流整洁习惯：用 Note 与 Group 分区、参数用原生命名而非散落数值、种子固定便于复现、把常用链保存为模板。",
-      "实验台是浏览器内的交互式节点模拟，用于理解节点连接与参数作用，不会调用本地 ComfyUI 或生成真实图像。",
+      "工作台是浏览器内的交互式节点模拟，用于理解节点连接与参数作用，不会调用本地 ComfyUI 或生成真实图像。",
     ],
     answer:
-      "**ComfyUI** 把生成过程拆成一张可复用的节点图。最短的文生图链路是：加载模型 → 正向/负向提示词编码 → 空 Latent → KSampler 去噪 → VAE 解码 → 保存。我把常用工作流收敛成四条配方：**文生图、图生图、局部重绘、放大修复**，并整理了一张「节点实验台」放在 `/lab/`：你可以切换配方、调 steps / CFG / denoise 等参数，实时看到节点图与输出示意变化。它是纯前端教学模拟，真正的出图仍在你本地的 ComfyUI 里跑。",
+      "**ComfyUI** 把生成过程拆成一张可复用的节点图。最短的文生图链路是：加载模型 → 正向/负向提示词编码 → 空 Latent → KSampler 去噪 → VAE 解码 → 保存。我把常用工作流收敛成四条配方：**文生图、图生图、局部重绘、放大修复**，并整理了一张「节点工作台」放在 `/lab/`：你可以切换配方、调 steps / CFG / denoise 等参数，实时看到节点图与输出示意变化。它是纯前端教学模拟，真正的出图仍在你本地的 ComfyUI 里跑。",
   },
   {
     id: "cycling-article",
-    title: "深圳骑行地图 · 6 条私藏路线与城市观察",
+    title: "深圳骑行路线整理 · 6 条路线与注意事项",
     source: "文章 / cycling",
     category: "骑行",
     href: "/blog/shenzhen-cycling/",
@@ -139,60 +139,40 @@ export const knowledgeBase: KnowledgeDoc[] = [
       "信息口径：距离与耗时参考公开攻略与官方推荐，非实时导航；公园预约与禁骑规则以官方最新公告为准。",
     ],
     answer:
-      "我把深圳常骑的路线整理成了 **6 条**：想看湖光选**西丽湖 12 km**或**石岩湖 30.8 km**；想吹海风选**深圳湾 16 km**；只有一小时就去**前海湾 6 km**看日落；想拍红色虹桥去**光明环线 6 km**；想认真爬坡就去**盐田半山 23 km**。每条线都标了距离、耗时、难度、交通与注意事项，还可以在 `/cycling/` 按难度和类型筛选，点开看详情。出发前记得看公园官方公告，部分滨海段与木栈道需要下车推行。",
+      "这里整理了 **6 条**深圳骑行路线（示例内容）：想看湖光可以看**西丽湖 12 km**或**石岩湖 30.8 km**；想看海可以看**深圳湾 16 km**；想短途骑行可以看**前海湾 6 km**；想拍红色虹桥可以看**光明环线 6 km**；想爬坡可以看**盐田半山 23 km**。每条路线都标了距离、耗时、难度、交通与注意事项，可以在 `/cycling/` 按难度和类型筛选。出发前请核对官方最新公告。",
   },
   ...routeDocs,
   {
     id: "astro-rebuild",
-    title: "博客改造记 · 从 Hugo PaperMod 到 Astro 交互实验室",
+    title: "博客改造记 · 从 Hugo 到 Astro",
     source: "文章 / astro-rebuild",
     category: "文章",
     href: "/blog/astro-rebuild/",
     tags: ["Astro", "博客", "Hugo", "前端", "设计系统", "重构", "RAG", "GitHub Pages"],
-    summary: "一次不将就的重构：为什么把刚搭好的 Hugo 博客推倒重来，Astro 7 的取舍、设计系统与部署链路。",
+    summary: "从 Hugo + PaperMod 换成 Astro 的一次记录：为什么换、Astro 7 的取舍、页面样式与 GitHub Pages 部署。",
     points: [
-      "起点：Hugo + PaperMod 很快上线，但「好看」停留在换主题，无法承载 RAG 简历、JEPA 实验室与骑行地图这些交互。",
-      "选择 Astro 7：内容站默认零 JS，需要交互的岛屿再加载脚本；Markdown/MDX 内容集合 + 组件化页面，适合既写文章又做作品。",
+      "起点：Hugo + PaperMod 很快上线，但主题的现成布局不太方便加入 RAG 问答、JEPA 与骑行地图这些交互页面。",
+      "选择 Astro 7：内容站默认零 JS，需要交互的岛屿再加载脚本；Markdown/MDX 内容集合 + 组件化页面，适合既写文章又放一些互动示例。",
       "设计系统：暖纸色底、墨黑文字、青柠/珊瑚/钴蓝强调色；Space Grotesk + Noto Sans/Serif SC + JetBrains Mono；暗色主题用 CSS 变量。",
-      "页面：首页、作品、文章、关于、RAG 检索、实验室、骑行地图、404 与 RSS/sitemap；全部静态输出到 dist，由 GitHub Actions 部署 Pages。",
+      "页面：首页、文章、关于、RAG 问答示例、互动页面、骑行地图、404 与 RSS/sitemap；全部静态输出到 dist，由 GitHub Actions 部署 Pages。",
     ],
     answer:
-      "**博客改造记**记录了我为什么把刚上线的 Hugo + PaperMod 博客推倒重来：Hugo 很快，但换主题只能换皮，放不下 RAG 检索、JEPA 实验室和骑行地图这些「要动手玩」的东西。我选择 **Astro 7**——内容页默认零 JS，交互组件按需水合，Markdown/MDX 内容集合和组件页面共存。整站用一套自研设计系统串起来（暖纸色 + 墨黑 + 青柠/珊瑚/钴蓝、三套字体），构建成纯静态文件，由 GitHub Actions 部署到 Pages。",
-  },
-  {
-    id: "skills",
-    title: "技能地图与工具栈",
-    source: "个人档案",
-    category: "个人",
-    href: "/about/",
-    tags: ["技能", "能力", "工具", "技术栈", "AI", "前端", "RAG", "Python", "TypeScript", "ComfyUI"],
-    summary: "稳稳的能力地图：AI 应用工程、检索与评估、视觉生成工作流、前端交互与设计工程。",
-    points: [
-      "AI 应用：RAG 系统设计（切分、混合检索、Rerank、引用溯源）、Agentic 工作流、评估与可观测性。",
-      "世界模型研究兴趣：JEPA 系列、表征学习、自监督学习、具身智能与规划。",
-      "视觉与内容：ComfyUI / Stable Diffusion / Flux 工作流、LoRA、局部重绘与放大修复。",
-      "前端与设计工程：Astro、TypeScript、CSS 设计系统、Canvas/SVG 数据可视化、性能与可访问性。",
-      "本页所有能力标签来自站内自述与项目说明，具体项目证据见对应作品页。",
-    ],
-    answer:
-      "我的能力地图分成四块：**AI 应用工程**（RAG 切分、混合检索、Rerank、引用与评估，Agentic 工作流）、**世界模型研究兴趣**（JEPA、表征学习、自监督与规划）、**视觉生成工作流**（ComfyUI、Flux/SDXL、LoRA、局部重绘与放大修复）以及**前端与设计工程**（Astro、TypeScript、设计系统与数据可视化）。这个博客的每个交互模块都是这些能力的现场演示。",
+      "**博客改造记**记录了一次从 Hugo + PaperMod 到 Astro 的改造：Hugo 很快，但主题的现成布局不太方便加入 RAG 问答、JEPA 小实验和骑行地图这些交互页面。**Astro 7** 的内容页默认零 JS，交互组件按需加载，Markdown/MDX 内容集合和组件页面可以共存。整站构建成纯静态文件，由 GitHub Actions 部署到 Pages。",
   },
   {
     id: "contact",
-    title: "联系与合作",
-    source: "个人档案",
+    title: "联系",
+    source: "博客简介",
     category: "个人",
     href: "/about/",
-    tags: ["联系", "合作", "微信", "GitHub", "邮箱", "交流", "项目", "约"],
-    summary: "通过 GitHub 或页脚微信二维码联系；适合 AI 应用、RAG、视觉工作流与交互网页合作。",
+    tags: ["联系", "微信", "GitHub", "交流"],
+    summary: "通过 GitHub 或页脚微信二维码联系（目前为占位图）。",
     points: [
       "GitHub：github.com/wenwenc9，欢迎提 Issue、Star 或发起讨论。",
       "微信：每个页面底部有二维码卡片（当前为占位图，替换 public/media/wechat-qr.svg 后生效）。",
-      "合作方向：RAG 知识库、Agentic 工作流、ComfyUI 工作流搭建、个人品牌站与交互网页。",
-      "通常 1–2 个工作日内回复；提问时附上背景、目标与已有材料会更快。",
     ],
     answer:
-      "想交流或合作，最直接的是到 **GitHub @wenwenc9** 找我；微信二维码在每页页脚（目前是占位图，我会在上线前替换成真实二维码）。我比较适合参与 **RAG 知识库、Agentic 工作流、ComfyUI 视觉工作流、个人品牌站与交互网页** 这类项目。联系时如果能带上背景、目标和已有材料，我会回复得更快。",
+      "想交流的话，可以直接到 **GitHub @wenwenc9** 找我；微信二维码在每页页脚（目前是占位图，替换 public/media/wechat-qr.svg 后生效）。",
   },
   {
     id: "blog-index",
@@ -203,23 +183,23 @@ export const knowledgeBase: KnowledgeDoc[] = [
     tags: ["文章", "博客", "更新", "写了什么", "专栏", "内容"],
     summary: "站内文章覆盖 JEPA 世界模型、Agentic RAG、深圳骑行、ComfyUI 工作流与博客改造复盘。",
     points: [
-      "深度文章：《JEPA：在表征空间里预测世界》《Agentic RAG：让检索学会查、想、再查》《深圳骑行地图》《把博客重做成一个交互实验室》。",
-      "实验室：/lab/ 提供 JEPA 遮挡预测小实验与 ComfyUI 节点工作台。",
+      "文章包括《JEPA：在表征空间里预测世界》《Agentic RAG：让检索学会查、想、再查》《深圳骑行路线》和《博客改造记》。",
+      "互动页面：/lab/ 提供 JEPA 遮挡小实验与 ComfyUI 节点工作台，/ask/ 提供 RAG 简历问答示例。",
       "全部文章在 /blog/ 可按关键词与分类筛选，支持 RSS 订阅。",
     ],
     answer:
-      "这个站目前有三条主要内容线：**AI 深度文章**（JEPA 世界模型、Agentic RAG）、**城市骑行**（6 条深圳路线与骑行手记）和**造物笔记**（ComfyUI 工作流、博客改造复盘）。你可以在 `/blog/` 按关键词或分类筛选，也可以直接打开 `/lab/` 动手玩 JEPA 与 ComfyUI 的交互实验。",
+      "这个博客目前主要放三类内容：技术笔记（如 JEPA、Agentic RAG、ComfyUI 与博客改造）、深圳骑行路线整理，以及几个可以直接在浏览器里玩的互动示例。你可以在 `/blog/` 按关键词或分类筛选，也可以直接打开 `/lab/` 看看。",
   },
 ];
 
 export const suggestedQuestions = [
-  "用三点介绍你自己",
-  "RAG 简历项目是怎么设计的？",
+  "这个博客主要写什么？",
+  "RAG 简历问答示例是怎么设计的？",
   "JEPA 为什么不在像素空间预测？",
   "深圳有哪些适合新手的骑行路线？",
   "ComfyUI 的局部重绘怎么搭？",
   "Agentic RAG 和普通 RAG 有什么区别？",
-  "怎么联系你合作？",
+  "怎么联系你？",
 ];
 
 export const askStats = {

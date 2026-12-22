@@ -1,15 +1,15 @@
 ---
-title: "深圳骑行地图"
-subtitle: "6 条路线，把城市骑成一张可交互的地图"
-description: "西丽湖的晨雾、深圳湾的日落、石岩湖的三十公里湖风与盐田半山的发卡弯，收进一个可筛选、可收藏的骑行地图。"
+title: "深圳骑行路线"
+subtitle: "6 条路线与地图整理"
+description: "整理西丽湖、深圳湾、前海湾、石岩湖、光明与盐田半山 6 条路线，放在一个可筛选、可收藏的骑行地图页面里。示例内容，出发前请核对官方信息。"
 year: "2026"
-role: "路线整理 · 内容写作 · 交互与视觉"
+role: "路线资料整理"
 category: "城市观察"
 tags: ["深圳骑行", "地图", "内容策划", "可视化"]
 cover: "/covers/shenzhen-cycling.jpg"
 accent: "cobalt"
 order: 4
-status: "持续更新"
+status: "示例内容"
 demo:
   label: "打开骑行地图"
   href: "/cycling/"
@@ -40,5 +40,4 @@ metrics:
 
 ## 相关文章
 
-每条线的性格与避坑写在 [《深圳骑行地图：6 条私藏路线，从湖光到海岸》](/blog/shenzhen-cycling/)。
-
+每条线的特点与注意事项写在 [《深圳骑行路线整理：6 条路线，从湖光到海岸》](/blog/shenzhen-cycling/)。

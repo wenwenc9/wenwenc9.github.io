@@ -9,19 +9,19 @@ const categories = ["全部", ...Array.from(new Set(posts.map((post) => post.dat
 
 <BaseLayout
   title="文章"
-  description="稳稳C9 的造物笔记：JEPA 世界模型、Agentic RAG、ComfyUI 工作流、深圳骑行路书与前端设计工程。"
+  description="稳稳C9 的博客文章：技术笔记、深圳骑行路线与一些折腾。"
   navKey="blog"
 >
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow" data-reveal>FIELD NOTES · {String(posts.length).padStart(2, "0")} ARTICLES</span>
-      <h1 data-reveal style="--reveal-delay:70ms">边做边想，<br /><em>把过程写下来。</em></h1>
+      <span class="eyebrow" data-reveal>文章 · {String(posts.length).padStart(2, "0")} 篇</span>
+      <h1 data-reveal style="--reveal-delay:70ms">想到什么，<br /><em>就写点什么。</em></h1>
       <p data-reveal style="--reveal-delay:140ms">
-        长文只写两种：一种是我真的动手做过、踩过坑的技术笔记；另一种是走过、骑过之后想认真记下来的城市观察。没有速成标题，只有可复现的细节。
+        这里会放一些技术笔记、骑行路线整理和日常折腾。更新不快，但尽量把话讲清楚。
       </p>
       <div class="page-hero__rule" data-reveal style="--reveal-delay:210ms">
-        <span>AI LAB · CYCLING · DESIGN ENGINEERING</span>
-        <span>UPDATED 2026.12</span>
+        <span>技术笔记 · 骑行 · 日常折腾</span>
+        <span>共 {posts.length} 篇</span>
       </div>
     </div>
   </section>

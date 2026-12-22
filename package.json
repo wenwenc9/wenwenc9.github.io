@@ -1,9 +1,9 @@
 {
-  "name": "wenwenc9-field-notes",
+  "name": "wenwenc9-blog",
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "稳稳C9 的个人品牌站：AI 实验室、RAG 简历、研究笔记与深圳骑行地图。",
+  "description": "稳稳C9 的个人博客：记录文章、骑行与一些互动示例。",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro check && astro build",

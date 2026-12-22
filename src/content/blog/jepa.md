@@ -137,9 +137,9 @@ JEPA 还远未到终局。但它提出了一个清晰而锋利的问题：**我�
 
 ## 动手试一试
 
-我在本站的实验室里做了一个小型的「JEPA 遮挡预测」交互演示：你可以调整遮挡块的大小与数量，观察上下文表征如何被聚合、预测误差如何变化。它只是一个帮助建立直觉的示意，不是真实的 I-JEPA 训练。
+我在本站的互动页面里做了一个小型的「JEPA 遮挡预测」演示：你可以调整遮挡块的大小与数量，观察上下文表征如何被聚合、预测误差如何变化。它只是一个帮助建立直觉的示意，不是真实的 I-JEPA 训练。
 
-👉 [进入 JEPA 交互实验室](/lab/#jepa)
+👉 [打开 JEPA 遮挡小实验](/lab/#jepa)
 
 ## 延伸阅读
 
@@ -148,4 +148,3 @@ JEPA 还远未到终局。但它提出了一个清晰而锋利的问题：**我�
 - Bardes et al., *Revisiting Feature Prediction for Learning Visual Representations from Video*（V-JEPA, 2024, arXiv:2404.13501）
 - Assran et al., *V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning*（2025, arXiv:2506.09985）
 - Bardes et al., *VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning*（2022, arXiv:2105.04906）
-

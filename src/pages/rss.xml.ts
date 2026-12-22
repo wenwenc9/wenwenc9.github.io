@@ -6,7 +6,7 @@ import { SITE } from "../data/site";
 export async function GET(context: APIContext) {
   const posts = await getPublishedPosts();
   return rss({
-    title: `${SITE.name} · Field Notes & AI Lab`,
+    title: `${SITE.name} 的博客`,
     description: SITE.description,
     site: context.site ?? SITE.url,
     xmlns: { atom: "http://www.w3.org/2005/Atom" },

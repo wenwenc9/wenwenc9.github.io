@@ -1,15 +1,15 @@
 ---
-title: "ComfyUI 工作台"
-subtitle: "把节点图讲清楚，再动手调一遍"
-description: "文生图、图生图、局部重绘、放大修复——四条高频工作流，配一个浏览器内可交互的节点实验台。"
+title: "ComfyUI 节点工作台"
+subtitle: "一个浏览器内的教学演示"
+description: "用文生图、图生图、局部重绘、放大修复四条配方，演示节点连接与采样参数的作用；出图为确定性示意画作。"
 year: "2026"
-role: "工作流整理 · 交互设计 · 前端实现"
+role: "前端交互示例"
 category: "视觉工作流"
 tags: ["ComfyUI", "Flux", "SDXL", "节点工作流"]
 cover: "/covers/comfyui-lab.jpg"
 accent: "sky"
 order: 3
-status: "可在线体验"
+status: "演示页面"
 demo:
   label: "打开 ComfyUI 工作台"
   href: "/lab/#comfy"
@@ -42,4 +42,3 @@ ComfyUI 的学习曲线不在单个节点，而在「为什么这样连」。我
 - 支持导出工作流 JSON 模板；
 - 增加 Flux / SDXL 两套默认参数预设；
 - 把每次实验的参数记录为可分享的链接。
-

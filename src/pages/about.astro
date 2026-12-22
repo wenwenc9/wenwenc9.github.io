@@ -1,157 +1,45 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../data/site";
-
-const skills = [
-  {
-    no: "01 / AI APPLICATIONS",
-    title: "RAG 与 Agent",
-    desc: "把散落的文档、简历与文章变成可检索、可追问、带引用的知识系统。关心召回质量，也关心模型什么时候应该老实说「不知道」。",
-  },
-  {
-    no: "02 / WORLD MODELS",
-    title: "JEPA 世界模型",
-    desc: "读 LeCun 的论文，也把抽象架构拆成能点能玩的交互实验：上下文编码、目标块预测、表征坍缩与损失曲线，一样都不跳过。",
-  },
-  {
-    no: "03 / VISUAL WORKFLOWS",
-    title: "ComfyUI 与视觉工作流",
-    desc: "节点、提示词、采样器与种子。把生成过程拆成可理解的流水线，在浏览器里做一个轻量的工作流模拟器。",
-  },
-  {
-    no: "04 / DESIGN ENGINEERING",
-    title: "会呼吸的界面",
-    desc: "用 Astro、原生 CSS 与 TypeScript 把设计想法落地：克制的网格、大胆的字体、恰到好处的动效，以及不牺牲可访问性的细节。",
-  },
-];
-
-const timeline = [
-  {
-    year: "2026.12",
-    title: "把个人站改造成一座可交互的实验室",
-    desc: "从 Hugo 博客迁到 Astro 自研设计系统，加入 RAG 简历助手、JEPA 交互实验、ComfyUI 工作台、骑行地图与 Archify 架构图。",
-    tag: "NOW",
-  },
-  {
-    year: "2026.11",
-    title: "写「JEPA 不是预测像素」长文",
-    desc: "重新梳理 LeCun 2022 论文与 V-JEPA 的技术脉络，用 I-JEPA 的上下文/目标块思想做了一个浏览器里可运行的交互 Lab。",
-    tag: "WORLD MODEL",
-  },
-  {
-    year: "2026.10",
-    title: "Agentic RAG 工作流实践",
-    desc: "把单轮检索升级成带路由、查询改写、多跳检索、自我反思与停止条件的循环，并记录何时不该上 Agent。",
-    tag: "AGENT",
-  },
-  {
-    year: "2026.09",
-    title: "开始用轮子记录深圳",
-    desc: "从西丽湖、深圳湾、石岩湖到盐田半山，把六条亲测路线写成带交通、补给、注意事项和 GPX 路书的长文与地图。",
-    tag: "CYCLING",
-  },
-];
 ---
 
 <BaseLayout
   title="关于"
-  description="关于稳稳C9：一个把 RAG、世界模型、视觉工作流与城市骑行做成可交互作品的人。"
+  description="关于稳稳C9 的博客：记录文章、骑行和一些折腾。"
   navKey="about"
 >
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow" data-reveal>ABOUT · FIELD NOTES &amp; AI LAB</span>
-      <h1 data-reveal style="--reveal-delay:70ms">你好，我是稳稳。<br /><em>一个把想法做成作品的人。</em></h1>
+      <span class="eyebrow" data-reveal>关于</span>
+      <h1 data-reveal style="--reveal-delay:70ms">关于这个博客</h1>
       <p data-reveal style="--reveal-delay:140ms">
-        全网 @wenwenc9。白天写代码、拆模型，傍晚沿着海岸线或湖边骑车。这个站点是我的公开工作台：记录正在折腾的 AI 应用、世界模型与视觉工作流，也收藏那些值得慢慢骑完的路线。
+        这里是稳稳C9 的个人博客，用来记录文章、骑行和一些折腾。没有太多设定，想到什么就慢慢写。
       </p>
     </div>
   </section>
 
   <section class="section section--tight">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-copy" data-reveal>
-          <p class="about-lead">
-            我相信好的技术表达不止是「讲清楚」，而是让人<em>亲手拨动一个参数、点开一个节点、沿着一条路骑一段</em>，然后真的理解它为什么这样工作。
-          </p>
-          <p>
-            所以这里的每篇文章都尽量配一个能玩的东西：讲 RAG 简历，就把简历、项目与文章做成一个纯前端可检索的问答助手，每条回答都带可点击的来源；讲 JEPA，就把上下文编码、目标块预测与损失变化做成可以逐 token 观察的 Lab；讲 ComfyUI，就搭一个能拖节点、连端口、改提示词并实时出图的浏览器工作台。
-          </p>
-          <p>
-            至于骑行——那是另一条更慢的学习曲线。深圳的湖边、海岸、公园与半山，每条路线都有不同的风向、坡度、补给点和最佳时间。我把它们整理成路书，也提醒自己：安全、礼让、戴头盔，比配速重要得多。
-          </p>
-          <div class="about-facts">
-            <div class="about-fact">
-              <span>NAME / HANDLE</span>
-              <strong>稳稳C9 · @wenwenc9</strong>
-            </div>
-            <div class="about-fact">
-              <span>BASE</span>
-              <strong>深圳 · 中国</strong>
-            </div>
-            <div class="about-fact">
-              <span>FOCUS</span>
-              <strong>RAG · JEPA · ComfyUI</strong>
-            </div>
-            <div class="about-fact">
-              <span>OFFLINE</span>
-              <strong>骑行 · 摄影 · 写长文</strong>
-            </div>
+      <div class="about-copy" data-reveal style="max-width:760px">
+        <p class="about-lead">
+          我是一名 Agent 开发工程师。平时喜欢骑车、拍照，偶尔也捣鼓一下 ComfyUI。
+        </p>
+        <p>
+          这个博客一开始想做成一个简单的 Hugo 站，后来换成了 Astro，又顺手加了几页可以直接在浏览器里玩的互动示例：一个 RAG 简历问答、一个 JEPA 遮挡小实验，以及一个 ComfyUI 节点工作台。
+        </p>
+        <p>
+          需要说明的是，站内的简历、项目页和部分骑行内容目前是<strong>示例内容</strong>，用来展示页面形式，不代表真实履历；互动页面里的回答与出图也由前端模板或教学模拟生成。后续会按实际情况慢慢替换和补充。
+        </p>
+        <div class="about-facts">
+          <div class="about-fact">
+            <span>名称</span>
+            <strong>稳稳C9 · @wenwenc9</strong>
+          </div>
+          <div class="about-fact">
+            <span>联系</span>
+            <strong><a href={SITE.github} target="_blank" rel="noopener noreferrer" style="text-decoration:underline">GitHub ↗</a></strong>
           </div>
         </div>
-        <div class="about-portrait" data-reveal style="--reveal-delay:120ms">
-          <img src="/og-cover.jpg" alt="稳稳C9 的个人品牌卡：把想法做成会呼吸的界面" width="1200" height="630" loading="lazy" />
-          <div class="about-portrait__cap">
-            <span>WENWEN · FIELD NOTES &amp; AI LAB</span>
-            <span>SHENZHEN / 2026</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <div>
-          <span class="eyebrow">WHAT I DO</span>
-          <h2>四个正在持续投入的方向</h2>
-        </div>
-        <p>不算「精通」，但都真的动过手、写过代码、踩过坑。</p>
-      </div>
-      <div class="skill-grid">
-        {skills.map((skill, index) => (
-          <article class="skill-card" data-reveal style={`--reveal-delay:${index * 70}ms`}>
-            <span class="skill-card__no">{skill.no}</span>
-            <h3>{skill.title}</h3>
-            <p>{skill.desc}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <div>
-          <span class="eyebrow">RECENT LOG</span>
-          <h2>最近在做的事</h2>
-        </div>
-        <p>记录一些节点，不是简历，更像是一份公开的施工日志。</p>
-      </div>
-      <div class="timeline">
-        {timeline.map((item, index) => (
-          <div class="timeline__item" data-reveal style={`--reveal-delay:${index * 60}ms`}>
-            <span class="timeline__year">{item.year}</span>
-            <div class="timeline__body">
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </div>
-            <span class="timeline__tag">{item.tag}</span>
-          </div>
-        ))}
       </div>
     </div>
   </section>
@@ -160,10 +48,10 @@ const timeline = [
     <div class="container">
       <div class="article-cta" data-reveal>
         <div>
-          <strong>想交流项目、工作机会，或者约一场深圳骑行？</strong>
-          <span>最快的公开入口是 GitHub <a href={SITE.github} target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">@{SITE.handle.replace("@", "")}</a>，微信二维码在每页页脚（当前为占位图，替换后生效）。</span>
+          <strong>联系我</strong>
+          <span>可以通过 GitHub <a href={SITE.github} target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">@{SITE.handle.replace("@", "")}</a> 找到我；微信二维码在每页页脚（当前为占位图，替换后生效）。</span>
         </div>
-        <a class="btn btn--ink" href="/ask/">先问问 RAG 助手 <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ink" href="/blog/">去看看文章 <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

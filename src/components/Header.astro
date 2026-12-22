@@ -9,11 +9,11 @@ const { navKey } = Astro.props;
 
 <header class="site-header" id="site-header">
   <div class="site-header__inner">
-    <a class="brand" href="/" aria-label="稳稳C9 首页">
+    <a class="brand" href="/" aria-label="稳稳C9 的博客首页">
       <span class="brand__mark" aria-hidden="true">{SITE.brandMark}</span>
       <span class="brand__text">
         <span class="brand__name">稳稳C9</span>
-        <span class="brand__sub">FIELD NOTES &amp; AI LAB</span>
+        <span class="brand__sub">{SITE.brandSub}</span>
       </span>
     </a>
 
@@ -48,7 +48,7 @@ const { navKey } = Astro.props;
         </svg>
       </button>
       <a class="btn btn--primary nav-cta" href="/ask/">
-        问问稳稳
+        简历问答
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6"></path>
         </svg>
@@ -72,7 +72,7 @@ const { navKey } = Astro.props;
     ))}
   </nav>
   <div class="mobile-nav__foot">
-    <a class="btn btn--primary" href="/ask/">问问稳稳 · RAG 助手</a>
+    <a class="btn btn--primary" href="/ask/">RAG 简历问答（示例）</a>
     <button class="btn btn--ghost" type="button" data-open-search>搜索全站</button>
   </div>
 </div>

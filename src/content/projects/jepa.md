@@ -1,17 +1,17 @@
 ---
-title: "JEPA 世界模型实验室"
-subtitle: "在表征空间里预测，而不是补像素"
+title: "JEPA 交互笔记"
+subtitle: "用遮挡小实验理解表征预测"
 description: "一组关于 JEPA 的交互式科普：拖动遮挡块，观察上下文表征如何预测目标表征、预测误差如何随信息量变化。"
 year: "2026"
-role: "研究笔记 · 可视化设计 · 前端实现"
+role: "科普笔记与演示"
 category: "世界模型"
 tags: ["JEPA", "世界模型", "交互科普", "自监督"]
 cover: "/covers/jepa.jpg"
 accent: "lime"
 order: 5
-status: "可在线体验"
+status: "演示页面"
 demo:
-  label: "进入 JEPA 实验室"
+  label: "打开 JEPA 小实验"
   href: "/lab/#jepa"
 metrics:
   - value: "3"
@@ -36,4 +36,3 @@ metrics:
 ## 延伸阅读
 
 深度文章：[《JEPA：在表征空间里预测世界》](/blog/jepa/)。
-
