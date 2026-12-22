@@ -1,0 +1,55 @@
+---
+import type { Project } from "../lib/utils";
+
+interface Props {
+  project: Project;
+  index?: number;
+  compact?: boolean;
+}
+const { project, index = 0, compact = false } = Astro.props;
+const { data } = project;
+const slug = project.id;
+---
+
+<a
+  class:list={["project-card", `project-card--${data.accent}`, { "project-card--compact": compact }]}
+  href={`/work/${slug}/`}
+  aria-label={`查看作品：${data.title}`}
+>
+  <div class="cover-frame">
+    <img src={data.cover} alt={`${data.title} 项目封面`} width="1200" height="800" loading="lazy" />
+    <div class="project-card__badges">
+      <span class="chip chip--ink mono">0{index + 1} / {data.category}</span>
+      <span class="chip project-card__status">{data.status}</span>
+    </div>
+  </div>
+  <div class="project-card__body">
+    <div class="project-card__meta">
+      <span>{data.year}</span>
+      <span>{data.role}</span>
+    </div>
+    <h3 class="project-card__title">{data.title}</h3>
+    <p class="project-card__subtitle">{data.subtitle}</p>
+    {!compact && <p class="project-card__desc">{data.description}</p>}
+    {!compact && data.metrics.length > 0 && (
+      <div class="project-card__metrics">
+        {data.metrics.slice(0, 2).map((m) => (
+          <div class="mini-metric">
+            <strong>{m.value}</strong>
+            <span>{m.label}</span>
+          </div>
+        ))}
+      </div>
+    )}
+    <div class="project-card__foot">
+      <div class="tag-row">
+        {data.tags.slice(0, 3).map((tag) => <span class="chip">{tag}</span>)}
+      </div>
+      <span class="round-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7M8 7h9v9"></path>
+        </svg>
+      </span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\code_work\\AI\\github_blog_work\\.archify\\workflow-hugo-to-astro-20261222-170830\\candidate.json",
+    "sha256": "8dfe075ea06b8e47eca766adea3282264112950301458f62d39309da748eb74c",
+    "bytes": 4600
+  },
+  "artifact": {
+    "path": "D:\\code_work\\AI\\github_blog_work\\.archify\\workflow-hugo-to-astro-20261222-170830\\hugo-to-astro.html",
+    "sha256": "a493c10e0bffdb3b5f6a25daa7a1955609e62667f302496ca88020c19e716456",
+    "bytes": 939844
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\code_work\\AI\\github_blog_work\\.archify\\workflow-hugo-to-astro-20261222-170830\\hugo-to-astro.finalize.json",
+    "summaryReceipt": "D:\\code_work\\AI\\github_blog_work\\.archify\\workflow-hugo-to-astro-20261222-170830\\hugo-to-astro.finalize-summary.json",
+    "browserCheckReceipt": "D:\\code_work\\AI\\github_blog_work\\.archify\\workflow-hugo-to-astro-20261222-170830\\hugo-to-astro.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
+    "severity": "normal",
+    "summary": "Ships offline Direct Edit, four hand-drawn presets, Direction 1 icons, .pptx/.excalidraw export, Big-3 layout upgrades, and Kotlin/TS fixes.",
+    "checkedAt": "2026-12-22T09:09:10.001Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.4.0. A previous check at 2026-12-22T09:09:10.001Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2041,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\code_work\\AI\\github_blog_work\\.archify\\architecture-agentic-rag-20261222-170820\\candidate.json",
+    "sha256": "bcf1c76702e846a795299f136ef9aa3439b61c01fb64cc790c027f5db94b5c4b",
+    "bytes": 3666
+  },
+  "artifact": {
+    "path": "D:\\code_work\\AI\\github_blog_work\\.archify\\architecture-agentic-rag-20261222-170820\\agentic-rag.html",
+    "sha256": "82ac4f0e49f69129fbee42e0f8a307f44c70f4dcc7125d5092ba12212724e928",
+    "bytes": 943148
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\code_work\\AI\\github_blog_work\\.archify\\architecture-agentic-rag-20261222-170820\\agentic-rag.finalize.json",
+    "summaryReceipt": "D:\\code_work\\AI\\github_blog_work\\.archify\\architecture-agentic-rag-20261222-170820\\agentic-rag.finalize-summary.json",
+    "browserCheckReceipt": "D:\\code_work\\AI\\github_blog_work\\.archify\\architecture-agentic-rag-20261222-170820\\agentic-rag.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
+    "severity": "normal",
+    "summary": "Ships offline Direct Edit, four hand-drawn presets, Direction 1 icons, .pptx/.excalidraw export, Big-3 layout upgrades, and Kotlin/TS fixes.",
+    "checkedAt": "2026-12-22T09:09:10.001Z",
+    "source": "network",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.4.0. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2385,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

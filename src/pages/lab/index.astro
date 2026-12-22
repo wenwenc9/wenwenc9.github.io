@@ -1,0 +1,233 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="实验室"
+  description="稳稳C9 的 AI 实验室：拖拽 JEPA 遮挡块观察表征预测误差，或在 ComfyUI 节点工作台里连接节点、调提示词、生成示例图。"
+  navKey="lab"
+>
+  <section class="lab-page-hero">
+    <div class="container">
+      <span class="eyebrow">FIELD LAB · INTERACTIVE PLAYGROUND</span>
+      <h1>不只是读，<em>动手玩一遍。</em></h1>
+      <p>把论文和工作流拆成可以点、可以拖、可以立刻看到反馈的小实验。下面两个实验都在浏览器内运行，不需要 GPU，也不需要 API Key。</p>
+      <div class="lab-note">
+        <b>先说明</b>
+        <span>JEPA 损失曲线与 ComfyUI 出图均为<strong>前端教学模拟</strong>，用来建立直觉，不代表真实模型权重或本地 ComfyUI 的生成结果。</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="lab-grid">
+        <a class="lab-card lab-card--cobalt" href="#jepa" data-reveal>
+          <div class="lab-card__top"><span>EXPERIMENT 01 / WORLD MODEL</span><span class="chip">浏览器内</span></div>
+          <div class="lab-card__glyph">JEPA</div>
+          <h2>遮挡一块，预测它的表征</h2>
+          <p>拖拽选择目标块，只给模型看上下文。改变遮挡比例与块大小，观察预测误差如何变化。</p>
+          <div class="lab-card__list"><span>12×12 网格</span><span>上下文 / 目标</span><span>误差曲线</span></div>
+          <span class="lab-card__cta">开始实验 <span aria-hidden="true">↓</span></span>
+        </a>
+        <a class="lab-card lab-card--coral" href="#comfy" data-reveal style="--reveal-delay:80ms">
+          <div class="lab-card__top"><span>EXPERIMENT 02 / VISUAL WORKFLOW</span><span class="chip">浏览器内</span></div>
+          <div class="lab-card__glyph">FLOW</div>
+          <h2>搭一张会出图的节点图</h2>
+          <p>从左侧添加节点，点击端口连线，在检查器里改提示词与采样参数，然后运行一次示例生成。</p>
+          <div class="lab-card__list"><span>6 类节点</span><span>可拖拽</span><span>4 条配方</span></div>
+          <span class="lab-card__cta">打开工作台 <span aria-hidden="true">↓</span></span>
+        </a>
+        <a class="lab-card lab-card--wide" href="/ask/" data-reveal>
+          <div class="lab-card__glyph">ASK</div>
+          <div class="lab-card__body">
+            <div class="lab-card__top"><span>EXPERIMENT 03 / RETRIEVAL</span><span class="chip">带引用回答</span></div>
+            <h2>RAG 简历助手：直接追问「稳稳C9」</h2>
+            <p>在浏览器内对个人知识库做分词检索与打分，每条回答都带可点击的来源引用；知识库没有的问题会明确说不知道。</p>
+          </div>
+          <span class="lab-card__cta">去问一个 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="jepa">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">EXPERIMENT 01 · JEPA PLAYGROUND</span>
+          <h2>在表征空间里预测，<em>而不是补像素。</em></h2>
+        </div>
+        <p>I-JEPA 的核心直觉：遮住目标块，让上下文编码器与预测器去预测目标块在<strong>表征空间</strong>里的表示。这里用一个 12×12 的示意网格模拟这个过程。</p>
+      </div>
+
+      <div class="jepa-workbench" data-reveal>
+        <div class="lab-console">
+          <div class="jepa-main">
+            <div class="lab-panel">
+              <div class="lab-panel__head">
+                <h2><i></i> CONTEXT → TARGET PREDICTION</h2>
+                <span class="lab-panel__meta" id="jepa-meta">12×12 tokens · 4 blocks</span>
+              </div>
+              <div class="jepa-stage">
+                <div class="jepa-grid-wrap">
+                  <div class="jepa-grid" id="jepa-grid" role="grid" aria-label="JEPA 遮挡网格：点击或拖动选择目标块"></div>
+                </div>
+                <div class="jepa-view">
+                  <div class="jepa-view__title"><span>CONTEXT EMBEDDING</span><span id="jepa-embed-dim">768-d (示意)</span></div>
+                  <div class="jepa-embed" id="jepa-embed" aria-hidden="true"></div>
+                  <div class="jepa-view__title"><span>PREDICTION VIEW</span><span id="jepa-focus-label">点击任意 token 查看</span></div>
+                  <div class="jepa-pred-grid" id="jepa-pred-grid" aria-hidden="true"></div>
+                  <p class="jepa-prediction-note" id="jepa-note">先点「预测目标表征」或拖动网格选择目标块。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-panel">
+              <div class="lab-panel__head">
+                <h2><i></i> LOSS VS. MASK RATIO</h2>
+                <span class="lab-panel__meta">示意曲线 · 非真实训练结果</span>
+              </div>
+              <div class="lab-panel__body">
+                <div class="lab-stat-row">
+                  <div class="lab-stat"><span>CONTEXT RATIO</span><strong id="jepa-context-ratio">—</strong></div>
+                  <div class="lab-stat"><span>TARGETS</span><strong id="jepa-target-count">—</strong></div>
+                  <div class="lab-stat"><span>PRED. LOSS</span><strong id="jepa-loss">—</strong></div>
+                </div>
+                <canvas class="jepa-chart" id="jepa-chart" height="140" aria-label="遮挡比例与预测损失示意曲线"></canvas>
+                <div class="lab-legend">
+                  <span><i style="background:#d6ff63"></i>上下文 token</span>
+                  <span><i style="background:#ff7a59"></i>目标 token（待预测）</span>
+                  <span><i style="background:#6a9dff"></i>预测表征</span>
+                  <span><i style="background:repeating-linear-gradient(45deg,#2a332a,#2a332a 3px,#1b211b 3px,#1b211b 6px)"></i>被遮挡区域</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="jepa-side">
+            <div class="lab-panel">
+              <div class="lab-panel__head">
+                <h2><i></i> EXPERIMENT CONTROL</h2>
+                <span class="lab-panel__meta">本地计算</span>
+              </div>
+              <div class="lab-panel__body">
+                <div class="jepa-mask-mode" role="group" aria-label="遮挡采样模式">
+                  <button type="button" class="is-active" data-jepa-mode="block">块状遮挡</button>
+                  <button type="button" data-jepa-mode="random">随机遮挡</button>
+                </div>
+                <div class="lab-slider">
+                  <div class="lab-slider__top"><span>遮挡比例 mask ratio</span><b id="jepa-ratio-val">50%</b></div>
+                  <input type="range" id="jepa-ratio" min="20" max="85" step="5" value="50" />
+                </div>
+                <div class="lab-slider">
+                  <div class="lab-slider__top"><span>目标块数量 blocks</span><b id="jepa-blocks-val">4</b></div>
+                  <input type="range" id="jepa-blocks" min="2" max="8" step="1" value="4" />
+                </div>
+                <div class="jepa-actions">
+                  <button type="button" class="lab-btn lab-btn--primary lab-btn--wide" data-jepa-action="run">预测目标表征 →</button>
+                  <button type="button" class="lab-btn" data-jepa-action="mask">重新遮挡</button>
+                  <button type="button" class="lab-btn" data-jepa-action="reset">清空选择</button>
+                </div>
+                <p class="jepa-prediction-note" style="margin-top:4px">也可以直接在网格上<strong>点击或按住拖动</strong>来指定想预测的目标块。</p>
+              </div>
+            </div>
+            <div class="lab-panel">
+              <div class="lab-panel__head">
+                <h2><i></i> RUN LOG</h2>
+                <span class="lab-panel__meta">最近 6 条</span>
+              </div>
+              <div class="lab-panel__body">
+                <ul class="lab-log" id="jepa-log"></ul>
+              </div>
+            </div>
+            <div class="lab-panel">
+              <div class="lab-panel__head"><h2><i></i> 怎么读这个实验</h2></div>
+              <div class="lab-panel__body">
+                <p class="jepa-prediction-note" style="margin:0">荧光绿是可见的上下文，珊瑚色是要预测的目标。遮挡比例越高，模型可用的上下文越少，预测损失通常越大；块状遮挡比随机遮挡更难，因为目标区域在空间上更连续。想读完整推导，去看<a href="/blog/jepa/" style="text-decoration:underline">《JEPA：在表征空间里预测世界》</a>。</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="comfy">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">EXPERIMENT 02 · COMFYUI PLAYGROUND</span>
+          <h2>把节点图讲清楚，<em>再动手调一遍。</em></h2>
+        </div>
+        <p>添加节点、拖动摆放、点击端口连线，然后在右侧选一个节点调参数并运行。这里生成的是确定性的示意画作，真正出图仍请使用本地 ComfyUI。</p>
+      </div>
+
+      <div class="comfy-shell" data-reveal>
+        <div class="comfy-layout">
+          <aside class="comfy-palette" aria-label="节点与配方">
+            <div class="comfy-palette__group">
+              <span class="comfy-palette__label">01 / 添加节点 ADD NODE</span>
+              <button class="comfy-node-btn" type="button" data-add="checkpoint"><i></i>Checkpoint 加载器</button>
+              <button class="comfy-node-btn" type="button" data-add="prompt"><i></i>CLIP 文本编码</button>
+              <button class="comfy-node-btn" type="button" data-add="latent"><i></i>Empty Latent</button>
+              <button class="comfy-node-btn" type="button" data-add="sampler"><i></i>KSampler 采样器</button>
+              <button class="comfy-node-btn" type="button" data-add="decode"><i></i>VAE Decode 解码</button>
+              <button class="comfy-node-btn" type="button" data-add="save"><i></i>Save Image 输出</button>
+            </div>
+            <div class="comfy-palette__group">
+              <span class="comfy-palette__label">02 / 配方模板 PRESETS</span>
+              <button class="comfy-node-btn" type="button" data-workflow="txt2img"><i style="background:#d6ff63"></i>文生图 · txt2img</button>
+              <button class="comfy-node-btn" type="button" data-workflow="img2img"><i style="background:#9bdcff"></i>图生图 · img2img</button>
+              <button class="comfy-node-btn" type="button" data-workflow="inpaint"><i style="background:#ff7a59"></i>局部重绘 · inpaint</button>
+              <button class="comfy-node-btn" type="button" data-workflow="upscale"><i style="background:#c9b7ff"></i>放大修复 · upscale</button>
+            </div>
+          </aside>
+
+          <div class="comfy-canvas-wrap">
+            <div class="comfy-canvas-head">
+              <span><strong>WORKFLOW CANVAS</strong> · <span id="comfy-node-count">6 nodes</span> · <span id="comfy-edge-count">7 edges</span></span>
+              <span class="comfy-workflow-tag"><i></i><span id="comfy-workflow-label">文生图 · txt2img</span></span>
+            </div>
+            <div class="comfy-canvas-scroll">
+              <div class="comfy-canvas" id="comfy-canvas">
+                <svg class="comfy-edges" id="comfy-edges" viewBox="0 0 680 540" aria-hidden="true"></svg>
+              </div>
+            </div>
+            <div class="comfy-hint">拖动节点标题栏移动 · 点击节点选中并在右侧调参 · 先点一个输出端口再点输入端口连线 · 选中后可按 Delete 删除节点</div>
+          </div>
+
+          <aside class="comfy-inspector" aria-label="检查器与输出">
+            <div class="lab-panel">
+              <div class="lab-panel__head"><h2><i></i> INSPECTOR</h2><span class="lab-panel__meta" id="comfy-selected-label">未选中节点</span></div>
+              <div class="lab-panel__body" id="comfy-fields">
+                <p class="comfy-inspector__empty">点击画布上的任意节点，在这里修改提示词、采样步数、CFG、种子或降噪强度。</p>
+              </div>
+            </div>
+            <div class="lab-panel">
+              <div class="lab-panel__head"><h2><i></i> PREVIEW</h2><span class="lab-panel__meta">教学模拟 · 非真实模型</span></div>
+              <div class="lab-panel__body">
+                <div class="comfy-preview" id="comfy-preview">
+                  <canvas id="comfy-canvas-out" width="640" height="480"></canvas>
+                  <div class="comfy-preview__empty" id="comfy-preview-empty">NO OUTPUT YET<br />连接好节点后点击「运行工作流」</div>
+                  <span class="comfy-preview__badge" id="comfy-preview-badge">SIMULATED</span>
+                </div>
+                <div class="comfy-run-row">
+                  <button class="lab-btn lab-btn--primary" type="button" id="comfy-run">▶ 运行工作流</button>
+                  <button class="lab-btn" type="button" id="comfy-reset">重置</button>
+                  <button class="lab-btn" type="button" id="comfy-download" disabled>↓ 导出 PNG</button>
+                </div>
+                <div class="comfy-status" id="comfy-status" role="status" aria-live="polite">就绪：点击「运行工作流」开始。</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import "../../scripts/jepa-lab";
+    import "../../scripts/comfy-lab";
+  </script>
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import { NAV, SITE, type NavKey } from "../data/site";
+
+interface Props {
+  navKey?: NavKey;
+}
+const { navKey } = Astro.props;
+---
+
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="稳稳C9 首页">
+      <span class="brand__mark" aria-hidden="true">{SITE.brandMark}</span>
+      <span class="brand__text">
+        <span class="brand__name">稳稳C9</span>
+        <span class="brand__sub">FIELD NOTES &amp; AI LAB</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      {NAV.map((item) => (
+        <a
+          class:list={["main-nav__link", { "is-active": navKey === item.key }]}
+          href={item.href}
+          aria-current={navKey === item.key ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-open-search aria-label="搜索全站（Ctrl+K）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.2-3.2"></path>
+        </svg>
+        <span>搜索</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换亮暗主题" title="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+      <a class="btn btn--primary nav-cta" href="/ask/">
+        问问稳稳
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 8h16M4 16h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+  <nav aria-label="移动端导航">
+    {NAV.map((item, i) => (
+      <a class:list={["mobile-nav__link", { "is-active": navKey === item.key }]} href={item.href}>
+        {item.label}
+        <span>0{i + 1}</span>
+      </a>
+    ))}
+  </nav>
+  <div class="mobile-nav__foot">
+    <a class="btn btn--primary" href="/ask/">问问稳稳 · RAG 助手</a>
+    <button class="btn btn--ghost" type="button" data-open-search>搜索全站</button>
+  </div>
+</div>

@@ -1,0 +1,127 @@
+import type { APIRoute } from "astro";
+import { getPublishedPosts, getProjects, stripMarkdown } from "../lib/utils";
+import { knowledgeBase } from "../data/knowledge";
+
+interface SearchItem {
+  title: string;
+  description: string;
+  href: string;
+  kind: string;
+  group: string;
+  keywords: string;
+}
+
+export const GET: APIRoute = async () => {
+  const [posts, projects] = await Promise.all([getPublishedPosts(), getProjects()]);
+  const items: SearchItem[] = [];
+  const seen = new Set<string>();
+
+  for (const doc of knowledgeBase) {
+    const key = `${doc.href}|${doc.title}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const kind = doc.category === "个人" ? "页面" : doc.category;
+    items.push({
+      title: doc.title,
+      description: doc.summary,
+      href: doc.href,
+      kind,
+      group: doc.source,
+      keywords: [doc.title, doc.summary, doc.tags.join(" "), doc.points.join(" "), doc.answer].join(" ").toLowerCase(),
+    });
+  }
+
+  for (const post of posts) {
+    const key = `/blog/${post.id}/|${post.data.title}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push({
+      title: post.data.title,
+      description: post.data.description,
+      href: `/blog/${post.id}/`,
+      kind: "文章",
+      group: post.data.category,
+      keywords: [post.data.title, post.data.description, post.data.category, post.data.tags.join(" "), stripMarkdown(post.body ?? "")].join(" ").toLowerCase(),
+    });
+  }
+
+  for (const project of projects) {
+    const key = `/work/${project.id}/|${project.data.title}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push({
+      title: project.data.title,
+      description: project.data.subtitle,
+      href: `/work/${project.id}/`,
+      kind: "作品",
+      group: project.data.category,
+      keywords: [project.data.title, project.data.subtitle, project.data.description, project.data.category, project.data.tags.join(" "), project.data.role].join(" ").toLowerCase(),
+    });
+  }
+
+  const extras: SearchItem[] = [
+    {
+      title: "JEPA 交互实验室",
+      description: "在浏览器里体验 I-JEPA 的上下文编码、目标块预测与损失变化。",
+      href: "/lab/#jepa",
+      kind: "实验室",
+      group: "LAB",
+      keywords: "jepa i-jepa 世界模型 实验室 预测 表征 上下文 目标块 损失 交互 lab",
+    },
+    {
+      title: "ComfyUI 工作流实验室",
+      description: "拖拽节点、连接端口、修改提示词与采样参数，实时生成一张示例图。",
+      href: "/lab/#comfy",
+      kind: "实验室",
+      group: "LAB",
+      keywords: "comfyui 工作流 节点 采样器 提示词 实验室 lab 生图 种子",
+    },
+    {
+      title: "RAG 简历助手",
+      description: "直接向我的个人知识库提问，回答带可点击的来源引用。",
+      href: "/ask/",
+      kind: "实验室",
+      group: "ASK",
+      keywords: "rag 助手 简历 知识库 提问 联系 关于 稳稳 wenwenc9 ask",
+    },
+    {
+      title: "深圳骑行地图与路书",
+      description: "六条深圳骑行路线：西丽湖、深圳湾、前海湾、石岩湖、光明环线、盐田半山。",
+      href: "/cycling/",
+      kind: "骑行",
+      group: "CYCLING",
+      keywords: "深圳 骑行 路线 地图 gpx 路书 西丽湖 深圳湾 前海 石岩湖 光明 盐田",
+    },
+    {
+      title: "全部作品",
+      description: "浏览六个项目的完整列表与案例详情。",
+      href: "/work/",
+      kind: "页面",
+      group: "PAGE",
+      keywords: "作品 项目 作品集 全部 work",
+    },
+    {
+      title: "全部文章",
+      description: "按分类和关键词浏览所有文章。",
+      href: "/blog/",
+      kind: "页面",
+      group: "PAGE",
+      keywords: "文章 博客 笔记 blog",
+    },
+    {
+      title: "关于稳稳C9",
+      description: "了解我的方向、在做的事与联系方式。",
+      href: "/about/",
+      kind: "页面",
+      group: "PAGE",
+      keywords: "关于 稳稳 wenwenc9 联系 简介 about",
+    },
+  ];
+  for (const extra of extras) {
+    if (!seen.has(`${extra.href}|${extra.title}`)) items.push(extra);
+  }
+
+  return new Response(JSON.stringify(items), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+};

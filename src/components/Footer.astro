@@ -1,0 +1,79 @@
+---
+import { SITE } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <div>
+        <span class="eyebrow footer-cta__eyebrow">LET'S MAKE SOMETHING</span>
+        <h2>一起做点<br /><em>有意思的事。</em></h2>
+        <p>如果你也在做 RAG、视觉工作流、世界模型，或者只是想约一次深圳骑行，欢迎来找我聊聊。</p>
+        <div class="footer-cta__actions">
+          <a class="btn btn--primary btn--lg" href="/ask/">
+            问问我的 AI 分身
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub @wenwenc9 ↗</a>
+        </div>
+      </div>
+      <div class="qr-card" aria-label="微信二维码（占位）">
+        <img src="/media/wechat-qr.svg" alt="微信二维码占位图：上线前请替换为真实二维码" width="260" height="260" loading="lazy" />
+        <div class="qr-card__label">
+          <span>WECHAT · 扫码加我</span>
+          <span>占位图</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="稳稳C9 首页">
+          <span class="brand__mark" aria-hidden="true">{SITE.brandMark}</span>
+          <span class="brand__text">
+            <span class="brand__name">稳稳C9</span>
+            <span class="brand__sub" style="color:#8e9585">FIELD NOTES &amp; AI LAB</span>
+          </span>
+        </a>
+        <p>把想法做成会呼吸的界面。记录 AI 应用、世界模型、视觉工作流，以及深圳的每一条骑行路线。</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/work/">作品</a></li>
+          <li><a href="/blog/">文章</a></li>
+          <li><a href="/cycling/">骑行地图</a></li>
+          <li><a href="/lab/">实验室</a></li>
+          <li><a href="/ask/">RAG 简历助手</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Lab</h3>
+        <ul>
+          <li><a href="/lab/#jepa">JEPA 遮挡实验</a></li>
+          <li><a href="/lab/#comfy">ComfyUI 工作台</a></li>
+          <li><a href="/archify/agentic-rag-workflow.html">Agentic RAG 架构图 ↗</a></li>
+          <li><a href="/archify/rag-resume-architecture.html">RAG 简历架构图 ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="/rss.xml">RSS 订阅</a></li>
+          <li><a href="/sitemap-index.xml">站点地图</a></li>
+          <li><a href="/about/">关于稳稳</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} 稳稳C9 · Built with Astro · Deployed on GitHub Pages</span>
+      <span>慢慢来，比较快。 — Shenzhen, China</span>
+    </div>
+  </div>
+</footer>

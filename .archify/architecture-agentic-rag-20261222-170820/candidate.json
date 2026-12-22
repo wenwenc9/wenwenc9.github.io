@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Agentic RAG · 多跳检索与证据闭环",
+    "subtitle": "查询路由、异构检索、证据评分与引用校验组成的可迭代系统",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-agentic-rag-20261222-170820/agentic-rag.html"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "user", "type": "external", "label": "提问者", "sublabel": "浏览器 / API 调用方", "tag": "输入问题" },
+    { "id": "router", "type": "backend", "label": "查询路由 Router", "sublabel": "问题分类 · 子问题拆解", "tag": "Agentic 控制面" },
+    { "id": "vector", "type": "backend", "label": "向量检索", "sublabel": "语义召回 Top-K 片段" },
+    { "id": "graph", "type": "database", "label": "知识图谱检索", "sublabel": "实体链接 · 多跳关系路径" },
+    { "id": "web", "type": "cloud", "label": "联网搜索", "sublabel": "实时网页与外部证据" },
+    { "id": "grader", "type": "security", "label": "证据评分器", "sublabel": "相关性 · 覆盖度 · 时效性", "tag": "不足则继续检索" },
+    { "id": "memory", "type": "database", "label": "检索记忆", "sublabel": "已尝试子问题 · 证据缺口" },
+    { "id": "generator", "type": "backend", "label": "生成器 Generator", "sublabel": "仅基于通过评分的证据组织答案" },
+    { "id": "verifier", "type": "security", "label": "引用校验器", "sublabel": "Claim → Source 逐句对齐", "tag": "无证据不输出" },
+    { "id": "answer", "type": "frontend", "label": "带引用的答案", "sublabel": "结论 · 来源编号 · 不确定项" }
+  ],
+  "connections": [
+    { "id": "ask", "from": "user", "to": "router", "label": "自然语言问题", "variant": "emphasis" },
+    { "id": "route-vector", "from": "router", "to": "vector", "label": "语义子查询" },
+    { "id": "route-graph", "from": "router", "to": "graph", "label": "实体与多跳关系" },
+    { "id": "route-web", "from": "router", "to": "web", "label": "时效性查询", "variant": "dashed" },
+    { "id": "vector-grader", "from": "vector", "to": "grader", "label": "候选片段" },
+    { "id": "graph-grader", "from": "graph", "to": "grader", "label": "关系路径" },
+    { "id": "web-grader", "from": "web", "to": "grader", "label": "网页证据" },
+    { "id": "grader-pass", "from": "grader", "to": "generator", "label": "通过评分的证据", "variant": "emphasis" },
+    { "id": "grader-gap", "from": "grader", "to": "memory", "label": "记录证据缺口", "variant": "dashed" },
+    { "id": "memory-rewrite", "from": "memory", "to": "router", "label": "重写查询 · 继续检索", "variant": "dashed" },
+    { "id": "draft", "from": "generator", "to": "verifier", "label": "答案草稿 + 引用" },
+    { "id": "retry-claim", "from": "verifier", "to": "generator", "label": "引用缺失：补证据或改写", "variant": "dashed" },
+    { "id": "verified", "from": "verifier", "to": "answer", "label": "校验通过", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "路由层", "items": ["简单事实题走单次检索，多跳问题拆成子查询", "按问题类型在向量、图谱、联网搜索之间选择"] },
+    { "dot": "amber", "title": "证据闭环", "items": ["评分器同时看相关性、覆盖度与时效性", "证据不足时把缺口写入检索记忆并重写查询"] },
+    { "dot": "emerald", "title": "可信输出", "items": ["生成器只使用通过评分的证据", "校验器逐句对齐来源，无法对齐则退回"] }
+  ]
+}

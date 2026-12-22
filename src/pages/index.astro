@@ -1,0 +1,277 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import PostCard from "../components/PostCard.astro";
+import { getProjects, getPublishedPosts } from "../lib/utils";
+import { galleryItems, cyclingRoutes } from "../data/cycling";
+
+const projects = await getProjects();
+const posts = await getPublishedPosts();
+const latestPosts = posts.slice(0, 3);
+const bySlug = (slug: string) => projects.find((p) => p.id === slug)!;
+const bentoSlugs = ["rag-resume", "comfyui-lab", "shenzhen-cycling", "jepa", "agentic-rag", "astro-rebuild"];
+const rideImages = galleryItems.filter((g) => ["xili", "shenzhen-bay", "guangming"].includes(g.id));
+const totalKm = cyclingRoutes.reduce((sum, r) => sum + r.distance, 0).toFixed(1);
+
+const playgrounds = [
+  {
+    no: "01",
+    theme: "lime",
+    kicker: "ASK WEN · RAG DEMO",
+    title: "把简历变成一场对话",
+    desc: "问经历、问项目、问方法。浏览器内实时检索知识库，每个回答都带可点击的来源；不知道就明确说不知道。",
+    href: "/ask/",
+    cta: "开始提问",
+    visual: "ask",
+  },
+  {
+    no: "02",
+    theme: "cobalt",
+    kicker: "JEPA · WORLD MODEL",
+    title: "遮挡一块，预测表征",
+    desc: "拖动遮挡块，观察上下文与目标之间的预测误差如何变化。一个帮助理解 JEPA 的交互小实验。",
+    href: "/lab/#jepa",
+    cta: "进入实验",
+    visual: "jepa",
+  },
+  {
+    no: "03",
+    theme: "coral",
+    kicker: "COMFYUI · NODE LAB",
+    title: "搭一条节点工作流",
+    desc: "文生图、图生图、局部重绘、放大修复。切换配方，调 KSampler 参数，看懂每个节点在做什么。",
+    href: "/lab/#comfy",
+    cta: "打开工作台",
+    visual: "comfy",
+  },
+];
+---
+
+<BaseLayout navKey="home" bodyClass="page-home">
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <span class="hero__bg-word">PORTFOLIO</span>
+      <span class="hero__bg-line hero__bg-line--v"></span>
+      <span class="hero__bg-line hero__bg-line--h"></span>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <div class="hero__eyebrow" data-reveal>
+          <span class="dot dot--pulse"></span>
+          <span class="mono">FIELD NOTES &amp; AI LAB · SHENZHEN</span>
+          <span class="hero__status mono">OPEN TO GOOD PROJECTS</span>
+        </div>
+        <h1 class="hero__title">
+          <span class="hero__line" data-reveal>把想法，</span>
+          <span class="hero__line" data-reveal style="--reveal-delay:80ms">做成<em class="marker">会呼吸</em></span>
+          <span class="hero__line" data-reveal style="--reveal-delay:160ms">的界面<span class="hero__dot">。</span></span>
+        </h1>
+        <p class="hero__lead" data-reveal style="--reveal-delay:240ms">
+          我是稳稳C9。这里是我的个人实验室——用 <strong>RAG</strong> 检索我的经历，用 <strong>JEPA</strong> 理解世界模型，用 <strong>ComfyUI</strong> 搭视觉工作流，再把深圳的湖与海骑成一张地图。
+        </p>
+        <div class="hero__actions" data-reveal style="--reveal-delay:300ms">
+          <a class="btn btn--primary btn--lg" href="/ask/">
+            问问我的 RAG 分身
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#works">看看我在做什么 ↓</a>
+        </div>
+        <div class="hero__proof" data-reveal style="--reveal-delay:360ms">
+          <span><strong>04</strong> 深度文章</span>
+          <span><strong>06</strong> 精选作品</span>
+          <span><strong>{totalKm}</strong> km 骑行路线</span>
+          <span><strong>01</strong> 浏览器内 RAG</span>
+        </div>
+      </div>
+
+      <div class="hero__visual" data-reveal style="--reveal-delay:180ms">
+        <div class="orbit-card" id="hero-orbit">
+          <div class="orbit-card__top mono">
+            <span>SIGNAL / 001</span>
+            <span>22.54°N · 113.93°E</span>
+          </div>
+          <div class="orbit-card__stage">
+            <div class="orbit-grid" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring--outer"></div>
+            <div class="orbit-ring orbit-ring--mid"></div>
+            <div class="orbit-ring orbit-ring--inner"></div>
+            <div class="orbit-spin orbit-spin--a"><span class="orbit-sat orbit-sat--coral"></span></div>
+            <div class="orbit-spin orbit-spin--b"><span class="orbit-sat orbit-sat--paper"></span></div>
+            <div class="orbit-spin orbit-spin--c"><span class="orbit-sat orbit-sat--sky"></span></div>
+            <div class="orbit-core">
+              <span class="orbit-core__letter">W</span>
+              <span class="orbit-core__dot"></span>
+              <span class="orbit-core__label mono">WENWEN<br />OS</span>
+            </div>
+            <span class="orbit-tag orbit-tag--rag mono">RAG / 检索</span>
+            <span class="orbit-tag orbit-tag--jepa mono">JEPA / 预测</span>
+            <span class="orbit-tag orbit-tag--ride mono">RIDE / 骑行</span>
+          </div>
+          <div class="orbit-card__bottom">
+            <div class="orbit-clock">
+              <span class="mono">SHENZHEN TIME · UTC+8</span>
+              <strong id="hero-clock" class="mono">--:--:--</strong>
+            </div>
+            <button class="orbit-pause mono" type="button" data-orbit-toggle aria-pressed="false">PAUSE ORBIT</button>
+          </div>
+        </div>
+        <div class="hero__sticker hero__sticker--a mono" aria-hidden="true">BUILD · WRITE · RIDE</div>
+        <div class="hero__sticker hero__sticker--b mono" aria-hidden="true">AI × DESIGN × CITY</div>
+        <div class="hero__scribble" aria-hidden="true">
+          <svg viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 14c34 2 68 12 88 34 8 9 6 18-3 19-9 1-13-8-4-14 16-11 31-12 46-7"></path>
+            <path d="m122 36 13 10-14 8"></path>
+          </svg>
+          <span class="serif">从这里开始</span>
+        </div>
+      </div>
+    </div>
+    <div class="container hero__foot mono">
+      <span>SCROLL TO EXPLORE</span>
+      <span class="hero__foot-line"></span>
+      <span>EST. 2026 / WENWENC9.GITHUB.IO</span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {[0, 1].map(() => (
+        <div class="marquee__group">
+          <span>RAG 简历</span><i>✦</i>
+          <span>JEPA 世界模型</span><i>✦</i>
+          <span>深圳骑行地图</span><i>✦</i>
+          <span>ComfyUI 工作台</span><i>✦</i>
+          <span>交互式设计</span><i>✦</i>
+          <span>FIELD NOTES</span><i>✦</i>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <section class="section works" id="works">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">01 — SELECTED WORKS</span>
+          <h2>不是项目列表，<br />是<em class="serif">正在运转</em>的想法。</h2>
+        </div>
+        <a class="section-head__link" href="/work/">全部作品 <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="bento">
+        {bentoSlugs.map((slug, i) => (
+          <div class={`bento__item bento__item--${slug}`} data-reveal style={`--reveal-delay:${(i % 2) * 80}ms`}>
+            <ProjectCard project={bySlug(slug)} index={i} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper notes">
+    <div class="container home-notes">
+      <div class="home-notes__intro" data-reveal>
+        <span class="eyebrow">02 — FIELD NOTES</span>
+        <h2>把想明白的事，<br /><em class="serif">写下来。</em></h2>
+        <p>关于世界模型、检索工程、视觉工作流与城市骑行的长笔记。尽量讲清楚「为什么」，而不只是「怎么做」。</p>
+        <div class="home-notes__topics">
+          <span class="chip">世界模型</span>
+          <span class="chip">AI 工程</span>
+          <span class="chip">城市骑行</span>
+          <span class="chip">造物笔记</span>
+        </div>
+        <a class="btn btn--ink" href="/blog/">阅读全部文章 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-notes__list">
+        {latestPosts.map((post, i) => <PostCard post={post} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="ride-band">
+    <div class="container">
+      <div class="ride-band__head" data-reveal>
+        <div>
+          <span class="eyebrow eyebrow--lime">03 — RIDE &amp; CITY</span>
+          <h2>把深圳，<em class="serif">骑成一张地图。</em></h2>
+        </div>
+        <div class="ride-band__side">
+          <p>{cyclingRoutes.length} 条路线 · {totalKm} km · 从湖光到海岸。骑行手记与路线攻略都在这里。</p>
+          <a class="btn btn--primary" href="/cycling/">打开骑行地图 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="ride-scroller" data-reveal>
+      {rideImages.map((item, i) => (
+        <a class="ride-shot" href="/cycling/" aria-label={`查看骑行手记：${item.title}`}>
+          <div class="ride-shot__img">
+            <img src={item.image} alt={item.caption} width="1200" height="900" loading="lazy" />
+            <span class="ride-shot__time mono">{item.time}</span>
+            <span class="ride-shot__no mono">0{i + 1} / 0{rideImages.length}</span>
+          </div>
+          <div class="ride-shot__meta">
+            <div>
+              <h3>{item.title}</h3>
+              <span class="mono">{item.location}</span>
+            </div>
+            <span class="round-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="container ride-band__foot mono">
+      <span>※ 骑行手记画面为生成式视觉示例，非实拍照片</span>
+      <a href="/cycling/#gallery">查看全部手记 →</a>
+    </div>
+  </section>
+
+  <section class="section playground">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">04 — PLAYGROUND</span>
+          <h2>不用只看，<em class="serif">动手玩。</em></h2>
+        </div>
+        <p class="playground__note">三个可以直接在浏览器里运行的交互实验。不需要安装、不需要 API Key，也没有真实用户数据。</p>
+      </div>
+      <div class="play-grid">
+        {playgrounds.map((item, i) => (
+          <a class:list={["play-tile", `play-tile--${item.theme}`]} href={item.href} data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <div class="play-tile__top mono">
+              <span>{item.no} / 03</span>
+              <span>{item.kicker}</span>
+            </div>
+            <div class="play-tile__art" aria-hidden="true">
+              {item.visual === "ask" && (
+                <div class="art-ask">
+                  <span class="art-ask__q">JEPA 为什么不在像素空间预测？</span>
+                  <span class="art-ask__a"><i></i><i></i><i></i><i></i></span>
+                  <span class="art-ask__tag">3 个来源</span>
+                </div>
+              )}
+              {item.visual === "jepa" && (
+                <div class="art-jepa">
+                  {Array.from({ length: 16 }).map((_, n) => <i class:list={[n % 5 === 1 || n % 5 === 2 ? "is-target" : "", n % 7 === 3 ? "is-context" : ""]}></i>)}
+                </div>
+              )}
+              {item.visual === "comfy" && (
+                <div class="art-comfy">
+                  <span>CLIP</span><b>→</b><span>KSampler</span><b>→</b><span>VAE</span>
+                </div>
+              )}
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+            <span class="play-tile__cta">{item.cta} <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/hero";
+</script>

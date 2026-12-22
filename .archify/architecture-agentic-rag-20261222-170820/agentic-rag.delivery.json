@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "57eb5b05-2464-46ff-926f-237bdb155a61",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\code_work\\AI\\github_blog_work\\.archify\\architecture-agentic-rag-20261222-170820\\candidate.json",
+  "output": "D:\\code_work\\AI\\github_blog_work\\.archify\\architecture-agentic-rag-20261222-170820\\agentic-rag.html",
+  "specification": {
+    "sha256": "bcf1c76702e846a795299f136ef9aa3439b61c01fb64cc790c027f5db94b5c4b",
+    "bytes": 3666
+  },
+  "artifact": {
+    "sha256": "82ac4f0e49f69129fbee42e0f8a307f44c70f4dcc7125d5092ba12212724e928",
+    "bytes": 943148
+  }
+}

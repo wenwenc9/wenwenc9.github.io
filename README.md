@@ -1,215 +1,203 @@
-# 稳稳C9 的博客
+# 稳稳C9 · Field Notes & AI Lab
 
-> 记录技术实践与学习笔记，也收藏一些认真生活的片段。慢慢来，比较快。
+> 把想法，做成会呼吸的界面。
 
-基于 **Hugo + PaperMod + GitHub Actions** 的个人博客，托管在 GitHub Pages：<https://wenwenc9.github.io/>
+稳稳C9 的个人品牌站与博客：以「编辑部档案 × 交互实验室」为视觉概念，把 RAG 简历、JEPA 深度笔记、ComfyUI 工作流、深圳骑行地图和持续生长的作品档案放进一个可探索的站点。
 
-![稳稳C9 的博客](static/images/og-cover.png)
+- 线上地址：<https://wenwenc9.github.io/>
+- 源码仓库：<https://github.com/wenwenc9/wenwenc9.github.io>
+- 旧版（Hugo + PaperMod）保留在 `backup/hugo-papermod` 分支，`main` 已切换为 Astro 7 静态站点。
+
+![稳稳C9 的个人品牌站](public/og-cover.jpg)
+
+## 站点地图
+
+| 路由 | 内容 |
+| --- | --- |
+| `/` | 品牌首页：动态轨道、实时时钟、精选作品、最新文章与实验室入口 |
+| `/work/`、`/work/<slug>/` | 六个作品案例：RAG 简历、Agentic RAG、JEPA、ComfyUI、深圳骑行、Astro 重建 |
+| `/blog/`、`/blog/<slug>/` | 四篇文章，支持分类筛选、关键词过滤、阅读进度、目录高亮与复制链接 |
+| `/lab/` | **JEPA 交互实验室**（12×12 遮挡预测示意）与 **ComfyUI 工作台**（节点拖拽、连线、预设与确定性模拟出图） |
+| `/cycling/` | 六条深圳骑行路线：地图、难度筛选、GPX 示意下载与骑行画廊 |
+| `/ask/` | **RAG 简历助手**：在浏览器里检索个人知识库，回答带可点击来源 |
+| `/archify/` | 三张由 Archify 生成并导出的可交互架构图 |
+| `/about/` | 个人介绍、关注方向与联系方式 |
+| `/search-index.json`、`/rss.xml`、`/sitemap-index.xml` | 全站搜索索引、RSS 与站点地图 |
 
 ## 特性
 
-- **纯静态、构建快**：Hugo 生成 HTML/CSS/JS，无需服务器与数据库。
-- **PaperMod 主题**：文章列表、归档、标签、搜索、目录、上下篇、RSS 与深浅色模式开箱即用。
-- **专属外观**：青绿色系品牌图标、favicon、分享封面与自定义样式，支持桌面与手机。
-- **本地全文搜索**：基于构建时生成的 `index.json`，不依赖第三方服务。
-- **推送即发布**：推送到 `main` 后由 GitHub Actions 自动构建并部署到 GitHub Pages。
-- **可维护**：主题源码内置在仓库，样式集中在独立 CSS；工作流依赖由 Dependabot 每月检查更新。
+- **纯静态、零后端**：Astro 构建为 HTML/CSS/JS，部署到 GitHub Pages，无数据库与常驻服务。
+- **自研设计系统**：暖纸底色、墨绿文字、荧光绿与钴蓝点缀，衬线中文标题 + 等宽元信息，支持亮/暗主题、响应式布局与移动端导航。
+- **可交互实验室**：JEPA 遮挡预测与 ComfyUI 节点图都在浏览器内运行，包含状态重置、日志、键盘/指针交互与明确的教学示意说明。
+- **本地搜索（⌘K / Ctrl+K）**：构建时生成 `/search-index.json`，不依赖第三方搜索服务；支持键盘上下选择与回车跳转。
+- **本地 RAG 演示**：`/ask/` 使用内置知识库与确定性检索/模板回答，**不调用任何 LLM API**，无需密钥，也不会上传提问。
+- **离线字体**：通过 `@fontsource-variable/*` 本地打包，不请求 Google Fonts。
+- **推送即发布**：推送到 `main` 后由 GitHub Actions 自动构建并部署。
 
 ## 技术栈
 
-| 组件 | 版本 / 说明 |
+| 组件 | 说明 |
 | --- | --- |
-| [Hugo](https://gohugo.io/) | extended v0.172.4（本地与 CI 固定同一版本） |
-| [PaperMod](https://github.com/adityatelange/hugo-PaperMod) | 固定提交 `2ede2cd`（2026-12-20），源码位于 `themes/PaperMod/` |
-| GitHub Pages | 由 GitHub Actions 部署，HTTPS |
-| 脚本 | Windows PowerShell 5.1+ / PowerShell 7（根目录提供 `.cmd` 快捷入口） |
-| 图片生成 | Python 3 + Pillow（仅重新生成品牌图时需要） |
+| [Astro](https://astro.build/) | `7.5.3` 静态站点生成；MDX 内容集合 |
+| Node.js | 建议 `24.x`（CI 使用 Node 24，`npm ci` 安装锁定依赖） |
+| `@astrojs/mdx`、`@astrojs/sitemap`、`@astrojs/rss` | MDX、站点地图、RSS |
+| `@fontsource-variable/*` | Space Grotesk、Noto Sans SC、Noto Serif SC、JetBrains Mono |
+| Archify | 交互式架构图，当前产物由 **3.3.0** 导出（3.4.0 更新提示见下文） |
+| GitHub Pages + Actions | `actions/checkout@v7`、`setup-node@v6`、`upload-pages-artifact@v5`、`deploy-pages@v5` |
 
 ## 快速开始
 
-在仓库根目录打开 PowerShell 或终端（Windows）：
+要求：Node.js 20+（推荐 24）、npm、Git。首次安装依赖：
 
-```bat
-:: 1. 首次使用：下载并校验 Hugo 到 .tools\（已存在会自动跳过）
-.\setup.cmd
-
-:: 2. 启动本地预览（默认 http://127.0.0.1:1313/，包含草稿，保存自动刷新）
-.\preview.cmd
-
-:: 3. 新建一篇文章草稿
-.\new-post.cmd -Title "第一次给开源项目提 PR" -Slug "first-pr" -Tags "开源,复盘"
-
-:: 4. 推送到 GitHub，等待 Actions 自动部署
-git add .
-git commit -m "post: 第一次给开源项目提 PR"
-git push
+```powershell
+npm install
+npm run dev          # 本地开发：http://localhost:4321/
+npm run build        # astro check + astro build，输出到 dist/
+npm run preview      # 预览构建产物：http://localhost:4321/
 ```
 
-根目录的 `.cmd` 只对当次进程使用 `-ExecutionPolicy Bypass` 运行脚本，不会修改系统执行策略。
+新建一篇草稿：
 
-### 脚本参数
+```powershell
+npm run new -- --title "第一次给开源项目提 PR" --slug first-pr --category "开源" --tags "开源,复盘"
+```
 
-| 脚本 | 参数 | 说明 |
-| --- | --- | --- |
-| `setup.cmd` | `-Version 0.172.4` | 下载官方 Windows amd64 压缩包，按官方校验文件核对 SHA256 后解压到 `.tools/hugo/<version>/` |
-| `preview.cmd` | `-Port 1313`、`-Bind 127.0.0.1` | 启动 `hugo server --buildDrafts`；缓存放在 `.tools/hugo-cache`，避免临时目录权限问题 |
-| `new-post.cmd` | `-Title`（必填）、`-Slug`、`-Tags "Git,效率"`、`-Date "2026-12-22 09:00"`、`-Force` | 在 `content/posts/` 生成 `draft: true` 的文章；同名文件默认不覆盖，`-Force` 才覆盖 |
-| `scripts/generate_brand_assets.py` | 无 | 用 Python + Pillow 重新生成 favicon、Apple 图标与 `static/images/og-cover.png` |
+脚本会在 `src/content/blog/first-pr.md` 生成带完整 frontmatter 的草稿（`draft: true`，默认封面 `/covers/agentic-rag.jpg`）；同名文件不会被覆盖。改完把 `draft` 改为 `false`，再执行 `npm run build` 检查并提交。
 
-> 也可以直接运行 PowerShell 脚本：`.\scripts\preview.ps1`。若系统禁止执行未签名脚本，请改用 `.cmd` 入口，或执行 `powershell -ExecutionPolicy Bypass -File .\scripts\preview.ps1`。
->
-> `new-post.ps1` 会优先用英文标题生成 slug；中文标题请通过 `-Slug` 指定英文短名。不指定时使用 `post-年月日-时分`。
+## 内容维护
+
+### 博客文章
+
+文章位于 `src/content/blog/*.md`，frontmatter 字段由 `src/content.config.ts` 约束：
+
+```yaml
+---
+title: "文章标题"
+description: "用于列表与分享的摘要"
+pubDate: 2026-12-20
+updatedDate: 2026-12-22      # 可选
+category: "AI 工程"
+tags: ["RAG", "Agent"]
+cover: "/covers/agentic-rag.jpg"
+featured: false
+readingTime: "8 分钟"
+draft: false
+---
+```
+
+- `draft: true` 的文章不会进入构建后的列表、RSS 与搜索索引。
+- 封面图放在 `public/covers/`，路径写 `/covers/<name>.jpg`。
+- 文章目录由 `h2/h3` 标题自动生成；代码块自动带「复制代码」按钮。
+
+### 作品与知识库
+
+- 作品案例：`src/content/projects/*.md`（title、subtitle、description、year、role、category、tags、cover、accent、order、status、demo、metrics）。
+- RAG 助手知识库：`src/data/knowledge.ts`。修改个人档案、项目要点、文章摘要或问答文案都在这里；检索在 `src/scripts/ask-wen.ts` 内完成。
+- 全站搜索索引：`src/pages/search-index.json.ts`，会聚合知识库、文章、作品和固定页面入口。
+- 骑行路线数据：`src/data/cycling.ts`（距离、耗时、难度、起终点、亮点、注意事项等）；页面与 GPX 示意下载共用这份数据。
+- 全站名称、导航与链接：`src/data/site.ts`。
+
+### 图片与视觉资产
+
+- 品牌图标、`public/og-cover.jpg`、文章封面和骑行画廊图由 `scripts/generate-art.py` 用 Pillow + NumPy 程序化生成（`python scripts/generate-art.py`，需要 Python 3、Pillow、NumPy；字体路径见脚本顶部，Windows 默认使用微软雅黑/等宽字体）。
+- **画廊图片是概念插画，不是实拍照片**；页面已用文字标注。若要换成自己的照片，直接替换 `public/gallery/` 中的同名文件，并同步更新 `src/data/cycling.ts` 中的 `image`、`imageAlt`。
+- **微信二维码是占位图**（`public/media/wechat-qr.svg`），页脚与关于页均标注「占位 · 请替换」。上线前请换成自己的二维码图片，并更新 `src/components/Footer.astro` 中的路径与说明，以及 `src/pages/about.astro` 中的占位文案。
+- 如需重新生成分享封面/图标，可修改脚本中的配色与尺寸后重新运行；`public/brand/` 中的 `favicon-16x16.png`、`favicon-32x32.png`、`favicon.ico`、`apple-touch-icon.png`、`icon-192.png`、`icon-512.png` 与 `public/site.webmanifest` 需保持一致。
+
+## 交互实验室与 RAG 说明
+
+- **JEPA 实验室**：纯前端教学示意，网格 12×12，模拟块状/随机遮挡、上下文比例、目标块数量与「示意损失」，**不是 I-JEPA 模型训练或推理**。
+- **ComfyUI 工作台**：可添加/删除节点、拖动摆放、连接端口、调整 steps/cfg/denoise/seed/sampler、切换预设；点击「运行」后用 Canvas 生成确定性的**示意画作**，可导出 PNG。**不会连接本地或远程 ComfyUI**。
+- **RAG 简历助手**：在浏览器内完成中文二元组 + 英文词元检索、字段加权、查询增强与模板化回答；页面上的知识库文档数/片段数/推荐问题/0 API 等均为本地演示指标。**不是大模型生成，也没有向量数据库**。需要真实 LLM 时，可在保留来源引用 UI 的前提下把 `retrieve()` 后的回答生成替换为服务端接口。
+- **骑行路线**：路线数据为个人整理的建议，出发前请以「深圳湾公园」等官方公告、天气与现场交通管制为准；GPX 文件由路线文字示意生成，**不是实测 GPS 轨迹**，仅用于演示下载交互。
+
+## Archify 架构图
+
+`/archify/` 展示三张由 Archify 生成并导出的交互式架构图：
+
+| 文件 | 来源项目 |
+| --- | --- |
+| `public/archify/agentic-rag.html` | `.archify/architecture-agentic-rag-20261222-170820` |
+| `public/archify/rag-resume.html` | `.archify/workflow-rag-resume-20261222-170825` |
+| `public/archify/hugo-to-astro.html` | `.archify/workflow-hugo-to-astro-20261222-170830` |
+
+> **Archify 更新提示**：本机技能包检测到 `archify 3.3.0 → 3.4.0` 可用，本次未自动升级；如后续更新 Archify，重新导出图表并替换 `public/archify/*.html` 即可，页面通过 `src/pages/archify.astro` 中的 iframe 引用。
 
 ## 目录结构
 
 ```text
 .
 ├── .github/
-│   ├── workflows/hugo.yaml      # 构建并部署到 GitHub Pages
-│   └── dependabot.yml           # 每月检查 Actions 更新
-├── archetypes/posts.md          # hugo new 模板
-├── assets/
-│   ├── brand/logo.svg           # 站点 Logo
-│   └── css/extended/custom.css  # 全部自定义样式（不修改主题源码）
-├── content/
-│   ├── posts/                   # 文章（Markdown）
-│   │   ├── _index.md            # 文章列表页标题与描述
-│   │   ├── hello-world.md
-│   │   ├── hugo-github-pages.md
-│   │   └── markdown-writing-guide.md
-│   ├── tags/_index.md           # 标签页中文标题
-│   ├── about.md                 # 关于页
-│   ├── archives.md              # 归档页
-│   └── search.md                # 搜索页
+│   ├── workflows/deploy.yml       # Astro 构建并部署到 GitHub Pages
+│   └── dependabot.yml             # 每月检查 npm 与 Actions 更新
+├── .archify/                      # Archify 原始导出目录（保留用于复现）
+├── public/
+│   ├── archify/                   # 三张交互式架构图 HTML
+│   ├── brand/                     # favicon、Apple/Android 图标
+│   ├── covers/                    # 文章与作品封面（概念视觉）
+│   ├── gallery/                   # 骑行画廊概念插画
+│   ├── media/wechat-qr.svg        # 微信二维码占位
+│   ├── og-cover.jpg               # 社交分享封面
+│   └── site.webmanifest
 ├── scripts/
-│   ├── setup.ps1                # 安装/校验本地 Hugo
-│   ├── preview.ps1              # 本地预览
-│   ├── new-post.ps1             # 新建草稿
-│   └── generate_brand_assets.py # 生成品牌图片
-├── static/
-│   ├── favicon.ico              # 16/24/32/48/64 多尺寸
-│   ├── favicon-16x16.png
-│   ├── favicon-32x32.png
-│   ├── apple-touch-icon.png
-│   └── images/og-cover.png      # 1200×630 分享封面
-├── themes/PaperMod/             # 内置主题源码（非 submodule）
-├── hugo.toml                    # 全站配置
-├── preview.cmd                  # 本地预览入口
-├── new-post.cmd                 # 新建文章入口
-├── setup.cmd                    # 安装 Hugo 入口
+│   ├── generate-art.py            # 程序化生成封面/画廊/图标（可选）
+│   └── new-post.mjs               # npm run new 使用的草稿生成脚本
+├── src/
+│   ├── components/                # Header、Footer、PostCard、ProjectCard、CommandPalette
+│   ├── content/blog/              # 4 篇 Markdown 文章
+│   ├── content/projects/          # 6 个作品案例
+│   ├── data/                      # site.ts / knowledge.ts / cycling.ts
+│   ├── layouts/                   # BaseLayout、BlogPostLayout
+│   ├── lib/                       # 内容与工具函数
+│   ├── pages/                     # 页面、RSS、搜索索引
+│   ├── scripts/                   # site / blog-filter / article / ask / lab / cycling 交互
+│   ├── styles/                    # global.css、pages.css、labs.css
+│   └── content.config.ts          # 内容集合 schema
+├── astro.config.mjs
+├── package.json
+├── package-lock.json
 └── README.md
 ```
 
-以下内容属于生成物或本机工具，**不会提交**：`public/`、`resources/`、`.tools/`、`.hugo_build.lock`。
-
-## 写作指南
-
-在 `content/posts/` 新建 `<slug>.md`，或使用 `.\new-post.cmd` 生成草稿。头部使用 YAML front matter：
-
-```yaml
----
-title: "文章标题"
-date: 2026-12-20T10:00:00+08:00
-draft: false
-slug: "my-post"
-summary: "显示在文章卡片上的一句话摘要。"
-description: "用于搜索引擎和分享卡片的描述。"
-tags:
-  - "随笔"
-ShowToc: true
-TocOpen: false
----
-```
-
-- `draft: true` 的文章只在本地预览出现；`draft: false` 才会进入构建与搜索索引。
-- `summary` 展示在列表卡片上；`description` 用于 `<meta name="description">`。
-- `tags` 会自动汇总到「标签」页；每篇文章至少写一个标签。
-- 标题从 `##` 开始；`ShowToc: true` 会生成文首可折叠目录。
-- 文章按日期倒序显示；修改后本地保存即可实时刷新。
-- 站点范围的其他页面（关于、归档、搜索、标签）按需在 `content/` 下编辑。
-
-### 插入图片
-
-单篇文章需要配图时，推荐使用页面包（Page Bundle）：把 `content/posts/my-post.md` 改成目录 `content/posts/my-post/index.md`，图片放在同目录，正文中直接引用：
-
-```markdown
-![图片说明](cover.png)
-```
-
-这样图片会随文章一起迁移，也方便以后换成图床或 CDN。
-
-## 配置说明
-
-全站配置集中在 `hugo.toml`：
-
-| 位置 | 作用 |
-| --- | --- |
-| `baseURL`、`title`、`locale`、`params.description` | 站点地址、名称、语言（`zh-CN`）与描述 |
-| `[[menu.main]]` | 顶部导航（文章 / 归档 / 标签 / 关于 / 搜索） |
-| `[params]` | PaperMod 功能开关：深浅色、目录、字数、阅读时间、代码复制、上下篇等 |
-| `[params.homeInfoParams]` | 首页欢迎卡片标题与文案 |
-| `[params.label]`、`[params.assets]` | 顶部 Logo 与 favicon / Apple 图标 |
-| `[params.footer]` | 页脚文案 |
-| `[params.socialIcons]` | 首页社交图标（GitHub 与 RSS） |
-| `[params.search]` | 本地搜索的返回条数、索引字段、模糊匹配等 |
-
-个性化常用入口：
-
-1. **改首页文案**：`hugo.toml` → `[params.homeInfoParams]`。
-2. **改关于页**：`content/about.md`（已设置 `searchHidden: true`，不会出现在搜索与归档中）。
-3. **改外观**：`assets/css/extended/custom.css`（主题升级不会覆盖）。
-4. **改 Logo 与分享图**：编辑 `scripts/generate_brand_assets.py` 后运行 `python scripts/generate_brand_assets.py`；Logo 本体在 `assets/brand/logo.svg`。
-5. **自定义域名**：在 `static/` 放入 `CNAME`，修改 `hugo.toml` 的 `baseURL`，并在 GitHub 仓库 Pages 设置中填写域名。
-
-> 不要直接修改 `themes/PaperMod/` 里的文件，升级主题时整个目录会被替换。
+以下内容属于生成物或本机工具，**不会提交**：`node_modules/`、`dist/`、`.astro/`、`.tools/`（本地验证脚本与截图目录）、`*.log`、`.env*`。
 
 ## 发布流程
 
-工作流位于 `.github/workflows/hugo.yaml`：
+工作流位于 `.github/workflows/deploy.yml`：
 
-1. 推送到 `main`（或在 Actions 页手动 `workflow_dispatch`）。
-2. **build**：检出代码 → 安装 Hugo extended 0.172.4 → `actions/configure-pages` 获取 Pages 地址 → `hugo --gc --minify` 生成 `public/` → 上传 Pages artifact。
-3. **deploy**：使用 `actions/deploy-pages` 发布到 `github-pages` 环境，地址 <https://wenwenc9.github.io/>。
+1. 推送到 `main`（或在 Actions 页面手动 `workflow_dispatch`）。
+2. **build**：`npm ci` → `npm run build`（含 `astro check`）→ 上传 `dist/` 为 Pages artifact。
+3. **deploy**：使用 `actions/deploy-pages@v5` 发布到 `github-pages` 环境，线上地址 <https://wenwenc9.github.io/>。
 
-首次启用时，仓库需要完成一次设置：**Settings → Pages → Build and deployment → Source 选择 GitHub Actions**（不再使用 “Deploy from a branch”）。之后每次 `git push` 即可自动发布。
-
-仓库已在 Pages API 中配置为 `workflow` 构建类型；如果之后改回分支部署，工作流将无法更新站点。
-
-## 更新与维护
-
-- **更新主题**：从 [PaperMod Releases](https://github.com/adityatelange/hugo-PaperMod/releases) 下载新版本，整体替换 `themes/PaperMod/`；确认 `assets/css/extended/custom.css` 中的变量与选择器仍生效，本地预览后再推送。
-- **更新 Hugo**：同时修改 `.github/workflows/hugo.yaml` 中的 `HUGO_VERSION` 与 `scripts/setup.ps1` 的默认 `-Version`，本地运行 `.\setup.cmd` 下载新版本并预览，再提交。
-- **更新 Actions**：Dependabot 每月检查 `github-actions` 生态并创建分组 PR；合并前确认工作流仍能通过。
-- **重新生成品牌图**：需要 Python 3 和 Pillow，并安装 Windows 中文字体（脚本默认使用微软雅黑）。Linux/macOS 可修改脚本顶部的字体路径。
+仓库 Pages 的构建类型已在 API 中配置为 `workflow`（GitHub Actions）。若之后改回分支部署，工作流将无法更新站点。工作流权限为 `contents: read`、`pages: write`、`id-token: write`。
 
 ## 常见问题
 
-**运行 `.ps1` 报“在此系统上禁止运行脚本”**
+**端口 4321 被占用？**
 
-使用根目录的 `preview.cmd` / `new-post.cmd` / `setup.cmd`，它们只对本次进程放行；或执行 `powershell -ExecutionPolicy Bypass -File .\scripts\preview.ps1`。不建议为此永久关闭系统执行策略。
+`npm run dev -- --port 4322` 或 `npm run preview -- --port 4322`。
 
-**`hugo server` 报临时目录没有权限**
+**`npm run build` 报内容集合校验错误？**
 
-使用 `preview.cmd` 启动，脚本会把 `HUGO_CACHEDIR` 指向工作区的 `.tools/hugo-cache`。
+检查 frontmatter 是否缺少 `title`、`description`、`pubDate`、`category`、`cover`、`readingTime` 等必填字段，或 `draft` 类型不是布尔值；`astro check` 会给出具体文件与字段。
 
-**推送后 Actions 报 Pages 相关错误**
+**搜索没有结果或结果偏旧？**
 
-确认 **Settings → Pages → Source** 已选择 **GitHub Actions**，且仓库 Settings → Actions → General 允许 Actions 运行。工作流权限已声明 `contents: read`、`pages: write`、`id-token: write`。
+搜索索引在构建时生成，先重新运行 `npm run dev` / `npm run build` 并刷新；如果新增了文章但没出现在列表，确认 `draft: false`。RAG 助手回答来自 `src/data/knowledge.ts`，需要手动补充知识条目。
 
-**搜索没有结果或结果偏旧**
+**本地预览与线上样式不一致？**
 
-搜索索引在每次部署时重新生成，先等待 Actions 完成并刷新页面。索引最多取每篇正文前 5000 字符，搜索页最多展示 10 条结果，可在 `hugo.toml` 的 `[params.search]` 调整。
+先运行 `npm run build && npm run preview` 检查生产构建；线上需等 Actions 的 build + deploy 两步都完成（约 1–2 分钟）。若浏览器缓存旧样式，强制刷新一次。
 
-**本地预览能看到草稿，线上看不到**
+**如何修改页面文案或配色？**
 
-这是预期行为：`preview.cmd` 带 `--buildDrafts`；线上只构建 `draft: false` 的文章。写完把草稿改为 `false` 再推送。
-
-**修改了配置但样式没变**
-
-Hugo 会缓存处理后的资源。可删除 `.tools/hugo-cache` 与 `resources/` 后重启预览；不要删除 `public/` 之外的源文件。
+- 颜色、字体、间距变量：`src/styles/global.css` 顶部 `:root` 与 `[data-theme="dark"]`。
+- 首页文案与作品/文章展示：`src/pages/index.astro`。
+- 各页面专属样式：`src/styles/pages.css`、`src/styles/labs.css`。
+- 全站名称、导航、社交链接：`src/data/site.ts` 与 `src/components/Header.astro`、`src/components/Footer.astro`。
 
 ## 许可与致谢
 
-- 主题：[PaperMod](https://github.com/adityatelange/hugo-PaperMod)，MIT License，版权归原作者所有。
-- 静态站点生成器：[Hugo](https://gohugo.io/)，Apache License 2.0。
-- 博客文章与品牌图片：稳稳C9。
+- 站点代码与原创内容：稳稳C9。
+- 交互图由 Archify 生成；字体来自 Fontsource（SIL Open Font License），设计参考了现代编辑设计与实验室手册的视觉语言。
+- 旧版主题 [PaperMod](https://github.com/adityatelange/hugo-PaperMod)（MIT）与 [Hugo](https://gohugo.io/) 保留在 `backup/hugo-papermod` 分支供参考。

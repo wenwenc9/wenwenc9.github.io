@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ecb1cbd8-6095-4fbf-a983-9bd97fc508fd",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\code_work\\AI\\github_blog_work\\.archify\\workflow-rag-resume-20261222-170825\\candidate.json",
+  "output": "D:\\code_work\\AI\\github_blog_work\\.archify\\workflow-rag-resume-20261222-170825\\rag-resume.html",
+  "specification": {
+    "sha256": "d344d2f37a24601b60195add9f575edc6a5ce0fd3dbb9d0708f28d58956ae581",
+    "bytes": 3967
+  },
+  "artifact": {
+    "sha256": "a8331c9ed7e1dfc843cf002726146817cef1361692f77dc5e98c6198f2897691",
+    "bytes": 935870
+  }
+}

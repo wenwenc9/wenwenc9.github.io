@@ -1,0 +1,157 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getProjects, accentHex } from "../../lib/utils";
+import { SITE } from "../../data/site";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const projects = await getProjects();
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const { data } = project;
+const index = projects.findIndex((p) => p.id === project.id);
+const next = projects[(index + 1) % projects.length];
+const archifyMap: Record<string, { src: string; title: string }> = {
+  "rag-resume": { src: "/archify/rag-resume.html", title: "RAG 简历 · 浏览器内检索管线" },
+  "agentic-rag": { src: "/archify/agentic-rag.html", title: "Agentic RAG · 多跳检索与证据闭环" },
+  "astro-rebuild": { src: "/archify/hugo-to-astro.html", title: "从 Hugo 到 Astro · 博客改版发布流水线" },
+};
+const archify = archifyMap[project.id];
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const accent = accentHex(data.accent);
+const demoIsExternal = data.demo?.href.startsWith("http");
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.cover}
+  navKey="work"
+>
+  <article class="project-shell">
+    <header class="project-hero">
+      <div class="container">
+        <nav class="article-breadcrumb" aria-label="面包屑" data-reveal>
+          <a href="/">首页</a><span>/</span><a href="/work/">作品</a><span>/</span><span>{data.title}</span>
+        </nav>
+        <div class="project-hero__grid">
+          <div class="project-hero__copy" data-reveal>
+            <div class="tag-row">
+              <span class="chip chip--ink mono">0{index + 1} / {data.category}</span>
+              <span class="chip" style={`border-color:${accent};background:${accent};color:#111510`}>{data.status}</span>
+            </div>
+            <h1>{data.title}</h1>
+            <p class="project-hero__subtitle">{data.subtitle}</p>
+            <p class="project-hero__desc">{data.description}</p>
+            <div class="project-hero__actions">
+              {data.demo && (
+                <a class="btn btn--primary" href={data.demo.href} target={demoIsExternal ? "_blank" : undefined} rel={demoIsExternal ? "noopener noreferrer" : undefined}>
+                  {data.demo.label} <span aria-hidden="true">→</span>
+                </a>
+              )}
+              <a class="btn btn--ghost" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub @wenwenc9 ↗</a>
+            </div>
+          </div>
+          <div class="project-hero__cover" data-reveal style="--reveal-delay:120ms">
+            <img src={data.cover} alt={`${data.title} 项目封面`} width="1200" height="800" fetchpriority="high" />
+          </div>
+        </div>
+
+        <div class="project-facts" data-reveal>
+          <div class="project-fact">
+            <span>YEAR / 年份</span>
+            <strong>{data.year}</strong>
+          </div>
+          <div class="project-fact">
+            <span>ROLE / 我做了什么</span>
+            <strong>{data.role}</strong>
+          </div>
+          <div class="project-fact">
+            <span>STATUS / 状态</span>
+            <strong>{data.status}</strong>
+          </div>
+        </div>
+
+        {data.metrics.length > 0 && (
+          <div class="project-metrics" data-reveal>
+            {data.metrics.map((metric) => (
+              <div class="metric-card">
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+
+    {archify && (
+      <section class="section section--tight">
+        <div class="container">
+          <div class="archify-frame-card" data-reveal>
+            <div class="archify-frame-bar">
+              <div class="archify-frame-bar__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="archify-frame-bar__title">{archify.title} · 可缩放、可点击的交互架构图</span>
+              <div class="archify-frame-bar__actions">
+                <a href={archify.src} target="_blank" rel="noopener noreferrer">全屏打开 ↗</a>
+              </div>
+            </div>
+            <iframe class="archify-iframe" src={archify.src} title={`${data.title} 交互架构图`} loading="lazy"></iframe>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="project-detail-layout">
+          <div class="prose" id="project-content">
+            <Content />
+          </div>
+          <aside class="project-aside">
+            <div class="project-aside__card">
+              <h3>TECH &amp; TOOLS</h3>
+              <div class="tag-row">
+                {data.tags.map((tag) => <span class="chip">{tag}</span>)}
+              </div>
+              {tocItems.length > 0 && (
+                <>
+                  <h3 style="margin-top:16px">ON THIS PAGE</h3>
+                  <div class="article-toc" style="position:static;padding:0;border:0;background:transparent">
+                    <ol>
+                      {tocItems.map((h) => (
+                        <li><a href={`#${h.slug}`}>{h.text}</a></li>
+                      ))}
+                    </ol>
+                  </div>
+                </>
+              )}
+            </div>
+            <div class="project-aside__card">
+              <h3>KEEP EXPLORING</h3>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 12px">看看下一个项目，或者让 RAG 助手帮你把整个作品集翻一遍。</p>
+              <a class="btn btn--ghost btn--sm" href={`/work/${next.id}/`} style="margin-bottom:8px">下一个：{next.data.title} →</a>
+              <a class="btn btn--primary btn--sm" href="/ask/">问问 RAG 助手 →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="article-cta" data-reveal>
+          <div>
+            <strong>想把这个思路用到你的项目里？</strong>
+            <span>我整理了一份可交互的架构图与实现笔记，也欢迎直接在 GitHub 上找到我。</span>
+          </div>
+          <a class="btn btn--ink" href="/about/#contact">怎么联系我 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

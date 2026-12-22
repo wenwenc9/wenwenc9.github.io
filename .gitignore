@@ -1,16 +1,17 @@
-# Hugo build output
-/public/
-/resources/_gen/
+# build output & dependencies
+node_modules/
+dist/
+.astro/
 
-# Local tools and caches
-/.tools/
-.hugo_build.lock
-.cache/
-
-# OS / editor noise
+# local tooling
+.tools/
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/
-*.swp
+*.log
+.env
+.env.*
+!.env.example
 
+# hugo legacy (kept on backup branch only)
+public/.hugo*
+resources/

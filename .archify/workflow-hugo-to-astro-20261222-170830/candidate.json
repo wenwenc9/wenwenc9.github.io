@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "从 Hugo 到 Astro · 博客改版发布流水线",
+    "subtitle": "内容迁移、组件化岛屿与 GitHub Pages 自动化部署",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-hugo-to-astro-20261222-170830/hugo-to-astro.html"
+  },
+  "lanes": [
+    { "id": "content", "label": "内容与数据" },
+    { "id": "render", "label": "页面与交互岛" },
+    { "id": "pipeline", "label": "资源与门禁" },
+    { "id": "artifact", "label": "静态产物" },
+    { "id": "deploy", "label": "发布" },
+    { "id": "verify", "label": "线上验证" }
+  ],
+  "phases": [
+    { "id": "author", "label": "内容建模", "fromCol": 0, "toCol": 2 },
+    { "id": "compile", "label": "静态生成 + 交互岛", "fromCol": 3, "toCol": 4, "variant": "emphasis" },
+    { "id": "ship", "label": "构建与发布", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["md", "collections", "routes", "assets", "check", "dist", "actions", "pages"],
+  "nodes": [
+    { "id": "md", "lane": "content", "col": 0, "type": "database", "label": "Markdown 内容", "sublabel": "文章 · 项目 · 骑行路书", "width": 132 },
+    { "id": "data", "lane": "content", "col": 1, "type": "database", "label": "站点数据模块", "sublabel": "站点配置 · 知识库 · 作品索引", "width": 142 },
+    { "id": "collections", "lane": "content", "col": 2, "type": "backend", "label": "Content Collections", "sublabel": "Zod 校验 Frontmatter", "tag": "类型安全", "width": 142 },
+    { "id": "routes", "lane": "render", "col": 3, "type": "frontend", "label": "Astro 静态路由", "sublabel": "首页 · 作品 · 实验室 · 博客", "width": 142 },
+    { "id": "islands", "lane": "render", "col": 4, "type": "frontend", "label": "交互岛脚本", "sublabel": "搜索 · JEPA · ComfyUI · RAG", "width": 146 },
+    { "id": "assets", "lane": "pipeline", "col": 4, "type": "backend", "label": "Vite 资源管线", "sublabel": "CSS · JS · 图片指纹", "width": 132 },
+    { "id": "check", "lane": "pipeline", "col": 5, "type": "security", "label": "构建门禁", "sublabel": "astro check → build", "tag": "失败即停", "width": 130 },
+    { "id": "dist", "lane": "artifact", "col": 5, "type": "database", "label": "dist/ 静态产物", "sublabel": "HTML · 预渲染页 · 哈希资源", "width": 142 },
+    { "id": "actions", "lane": "deploy", "col": 5, "type": "cloud", "label": "GitHub Actions", "sublabel": "npm ci → check → build", "width": 146 },
+    { "id": "pages", "lane": "verify", "col": 5, "type": "external", "label": "GitHub Pages 线上站点", "sublabel": "wenwenc9.github.io · HTTPS 200", "width": 156 }
+  ],
+  "edges": [
+    { "id": "content-model", "from": "md", "to": "collections", "label": "解析与校验", "variant": "emphasis" },
+    { "id": "data-model", "from": "data", "to": "collections", "label": "导入数据", "variant": "dashed" },
+    { "id": "render", "from": "collections", "to": "routes", "label": "页面 props", "variant": "emphasis" },
+    { "id": "hydrate", "from": "collections", "to": "islands", "label": "注入初始数据", "variant": "dashed" },
+    { "id": "bundle", "from": "routes", "to": "assets", "label": "引用样式与脚本", "variant": "emphasis" },
+    { "id": "bundle-islands", "from": "islands", "to": "assets", "label": "打包交互岛", "variant": "emphasis" },
+    { "id": "gate", "from": "assets", "to": "check", "label": "类型 + 构建检查", "variant": "security" },
+    { "id": "emit", "from": "check", "to": "dist", "label": "检查通过后输出", "variant": "emphasis" },
+    { "id": "upload", "from": "dist", "to": "actions", "label": "上传 Pages artifact", "variant": "emphasis" },
+    { "id": "deploy", "from": "actions", "to": "pages", "label": "deploy-pages", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "迁移决策", "items": ["旧 Hugo 站内容保留，首页、项目页与组件化交互重写为 Astro", "Markdown 继续作为内容源，数据模块为知识库、作品与路书提供单一事实源"] },
+    { "dot": "emerald", "title": "构建与发布", "items": ["Node 24 + npm ci 在 GitHub Actions 中完成类型检查与构建", "官方 Pages 工作流上传 dist/，不再依赖分支根目录 legacy 构建"] },
+    { "dot": "amber", "title": "验证方式", "items": ["本地 astro check / astro build 与桌面、移动端冒烟", "线上验证首页、作品、实验室、骑行、助手与 404 等关键路由"] }
+  ]
+}

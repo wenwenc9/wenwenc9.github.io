@@ -1,0 +1,258 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { cyclingRoutes, routeKinds, galleryItems, cyclingTips } from "../data/cycling";
+
+const totalKm = Math.round(cyclingRoutes.reduce((sum, route) => sum + route.distance, 0) * 10) / 10;
+const clientData = {
+  routes: cyclingRoutes.map((r) => ({
+    id: r.id,
+    name: r.name,
+    en: r.en,
+    district: r.district,
+    distance: r.distance,
+    duration: r.duration,
+    difficulty: r.difficulty,
+    start: r.start,
+    summary: r.summary,
+    cautions: r.cautions,
+  })),
+  gallery: galleryItems.map((g) => ({
+    id: g.id,
+    title: g.title,
+    en: g.en,
+    location: g.location,
+    time: g.time,
+    image: g.image,
+    caption: g.caption,
+  })),
+};
+---
+
+<BaseLayout
+  title="骑行"
+  description="稳稳C9 的深圳骑行地图：西丽湖、深圳湾、前海湾、石岩湖、光明虹桥与盐田半山，六条路线的距离、路况、交通、注意事项与 GPX 路书。"
+  navKey="cycling"
+>
+  <section class="cycling-hero">
+    <div class="container">
+      <div class="cycling-hero__grid">
+        <div data-reveal>
+          <span class="eyebrow">CYCLING LOG · SHENZHEN</span>
+          <h1>用两个轮子，<br /><em>重新读一遍城市。</em></h1>
+          <p class="cycling-hero__desc">
+            从西丽湖的晨雾到深圳湾的落日，从石岩湖 30 公里的湖风到盐田半山的 S 弯。六条路线，有平路也有爬坡，有补给充足的公园也有必须自带干粮的山野——这一页把出发前需要知道的事都写清楚了。
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#routes">挑一条路线出发 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost" href="/blog/shenzhen-cycling/">读完整骑行路书</a>
+          </div>
+        </div>
+        <div class="cycling-badge" data-reveal style="--reveal-delay:120ms" aria-label="六条路线累计里程 93.8 公里">
+          <div class="cycling-badge__top">
+            <span>RIDE LOG / 2026</span>
+            <span>SZ · 22.5°N 114.0°E</span>
+          </div>
+          <div class="cycling-badge__big">
+            <strong>{totalKm}</strong>
+            <span>KM<br />累计里程</span>
+          </div>
+          <div class="cycling-badge__route">
+            <i></i><span>西丽湖</span><b></b><span>深圳湾</span><b></b><span>盐田半山</span><i></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="cycling-stats" data-reveal>
+        <div class="cycling-stat">
+          <strong>06</strong>
+          <span>ROUTES / 条路线</span>
+        </div>
+        <div class="cycling-stat">
+          <strong>{totalKm} km</strong>
+          <span>累计里程参考值</span>
+        </div>
+        <div class="cycling-stat">
+          <strong>03</strong>
+          <span>轻松 / 进阶 / 挑战</span>
+        </div>
+        <div class="cycling-stat">
+          <strong>05</strong>
+          <span>覆盖片区 · 南山至盐田</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="routes">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">ROUTE INDEX</span>
+          <h2>六条路线，从 6 公里到 30 公里</h2>
+        </div>
+        <p>距离与耗时是公开攻略的参考值，出发前请以官方最新公告与现场指引为准。</p>
+      </div>
+
+      <div class="route-toolbar">
+        <div class="filter-pills" role="group" aria-label="按路线类型筛选">
+          {routeKinds.map((kind, index) => (
+            <button class:list={["filter-pill", { "is-active": index === 0 }]} type="button" data-route-filter={kind.value} aria-pressed={index === 0 ? "true" : "false"}>
+              {kind.label}
+            </button>
+          ))}
+        </div>
+        <div class="route-toolbar__count" id="route-count" aria-live="polite">显示 6 / 6 条路线</div>
+      </div>
+
+      <div class="route-list" id="route-list">
+        {cyclingRoutes.map((route, index) => (
+          <article
+            class="route-card"
+            id={`route-${route.id}`}
+            data-route
+            data-kind={route.kind}
+            data-reveal
+            style={`--reveal-delay:${(index % 2) * 70}ms`}
+          >
+            <div class="route-card__img">
+              <img src={route.image} alt={route.imageAlt} width="1200" height="800" loading="lazy" />
+            </div>
+            <div class="route-card__body">
+              <div class="route-card__top">
+                <span class="route-no">ROUTE 0{index + 1} / {route.en}</span>
+                <span class={`route-diff route-diff--${route.difficulty === "轻松" ? "beginner" : route.difficulty === "进阶" ? "intermediate" : "advanced"}`}>{route.difficulty}</span>
+                <span class="route-diff">{route.kindLabel}</span>
+              </div>
+              <h3>{route.name}</h3>
+              <div class="route-card__path">
+                <span>{route.district}</span><i>·</i><span>起点：{route.start}</span>
+              </div>
+              <p class="route-card__desc">{route.summary}</p>
+              <div class="route-card__meta">
+                <span><strong>{route.distance} km</strong> 距离</span>
+                <span><strong>{route.duration}</strong> 参考耗时</span>
+                <span><strong>{route.bestTime}</strong></span>
+              </div>
+            </div>
+            <div class="route-card__side">
+              <button class="btn btn--primary btn--sm" type="button" data-gpx-open={route.id}>下载 GPX 路书 <span aria-hidden="true">↓</span></button>
+              <a class="route-card__link" href={`/blog/shenzhen-cycling/#route-${route.id}`}>看详细路书 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="cycling-safety" data-reveal>
+        <div class="cycling-safety__icon" aria-hidden="true">!</div>
+        <div>
+          <strong>安全先行：</strong>所有路线均为公开绿道/道路的骑行记录参考，不是封闭赛道。请全程佩戴头盔、遵守交通规则、礼让行人；山野与长距离路线结伴出行，出发前把路线共享给家人朋友。公园预约、禁骑路段与开放时间可能临时调整，请以「深圳湾公园」等官方最新公告为准。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="gallery">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">RIDE GALLERY</span>
+          <h2>骑过的地方，<em>值得被记住。</em></h2>
+        </div>
+        <p>六个瞬间，六种深圳。当前画廊为概念插画示例（非实拍），后续可直接替换为你的骑行照片。</p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        {galleryItems.map((item, index) => (
+          <button
+            class:list={["gallery-card", { "gallery-card--wide": item.aspect === "wide" }]}
+            type="button"
+            data-lightbox={index}
+            aria-label={`放大查看：${item.title}`}
+            data-reveal
+            style={`--reveal-delay:${(index % 3) * 70}ms`}
+          >
+            <img src={item.image} alt={`${item.location} · ${item.title}（概念插画）`} width="1200" height="800" loading="lazy" />
+            <span class="gallery-card__cap">
+              <span>
+                <strong>{item.title}</strong>
+                <span>{item.location} · {item.time}</span>
+              </span>
+              <span class="gallery-card__zoom" aria-hidden="true">↗</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">BEFORE YOU RIDE</span>
+          <h2>出发前，多花三分钟</h2>
+        </div>
+        <p>比配速更重要的，是每次都安全回家。</p>
+      </div>
+      <div class="cycling-tips">
+        {cyclingTips.map((tip, index) => (
+          <article class="cycling-tip" data-reveal style={`--reveal-delay:${index * 70}ms`}>
+            <span class="cycling-tip__no">{tip.no} / CHECKLIST</span>
+            <h3>{tip.title}</h3>
+            <p>{tip.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <dialog class="gpx-dialog" id="gpx-dialog" aria-labelledby="gpx-title">
+    <div class="gpx-dialog__inner">
+      <div class="gpx-dialog__head">
+        <div>
+          <span class="eyebrow eyebrow--plain" style="margin-bottom:0">GPX ROUTE BOOK</span>
+          <h3 id="gpx-title">路线名称</h3>
+        </div>
+        <button class="gpx-dialog__close" type="button" data-gpx-close aria-label="关闭 GPX 路书弹窗">×</button>
+      </div>
+      <p class="gpx-dialog__desc" id="gpx-desc"></p>
+      <div class="gpx-dialog__facts">
+        <div><span>DISTANCE</span><strong id="gpx-distance"></strong></div>
+        <div><span>EST. TIME</span><strong id="gpx-duration"></strong></div>
+        <div><span>DIFFICULTY</span><strong id="gpx-difficulty"></strong></div>
+      </div>
+      <div class="gpx-dialog__preview" id="gpx-preview" aria-label="GPX 内容预览"></div>
+      <p class="gpx-dialog__note">
+        <strong>说明：</strong>这里生成的 GPX 是由路线节点连成的<strong>示意轨迹</strong>（非实测 GPS 记录），仅用于导入两步路 / 行者 / Komoot 等应用快速定位与参考。实际骑行请结合官方地图导航，并以现场开放、禁骑与安全指引为准。
+      </p>
+      <div class="gpx-dialog__actions">
+        <button class="btn btn--primary btn--sm" type="button" id="gpx-download">下载 .gpx 文件 <span aria-hidden="true">↓</span></button>
+        <button class="btn btn--ghost btn--sm" type="button" id="gpx-copy">复制本路线链接</button>
+        <a class="btn btn--ghost btn--sm" id="gpx-article" href="/blog/shenzhen-cycling/">看文字路书 →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox-dialog" id="lightbox-dialog" aria-labelledby="lightbox-title">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭大图">×</button>
+      <img class="lightbox__img" id="lightbox-img" src="/gallery/xili-lake.jpg" alt="" width="1200" height="800" />
+      <div class="lightbox__bar">
+        <div>
+          <strong id="lightbox-title"></strong>
+          <span id="lightbox-meta"></span>
+          <span id="lightbox-caption" style="display:block;margin-top:6px;font-family:var(--font-sans);font-size:12.5px;line-height:1.65;max-width:780px"></span>
+        </div>
+        <div class="lightbox__nav">
+          <button type="button" data-lightbox-prev aria-label="上一张">←</button>
+          <button type="button" data-lightbox-next aria-label="下一张">→</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="cycling-data" set:html={JSON.stringify(clientData)}></script>
+</BaseLayout>
+
+<script>
+  import "../scripts/cycling";
+</script>

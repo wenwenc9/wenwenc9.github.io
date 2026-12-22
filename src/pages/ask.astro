@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { knowledgeBase, suggestedQuestions, askStats } from "../data/knowledge";
+
+const kbPreview = knowledgeBase.slice(0, 9);
+---
+
+<BaseLayout
+  title="RAG 简历助手"
+  description="直接向稳稳C9 的个人知识库提问：浏览器内分词检索与打分，回答附带可点击的来源引用；知识库没有的内容会明确说不知道。"
+  navKey="lab"
+>
+  <section class="lab-page-hero">
+    <div class="container">
+      <span class="eyebrow">ASK WEN · RAG RESUME ASSISTANT</span>
+      <h1>关于我的问题，<em>直接问它。</em></h1>
+      <p>这是 RAG 简历的浏览器内演示版：把个人档案、项目复盘、文章与骑行路书做成可检索的知识库。输入问题后，它会在本地完成分词、召回与打分，并把答案所依据的来源列出来。</p>
+      <div class="lab-note">
+        <b>透明说明</b>
+        <span>检索、打分、引用与拒答都在你的浏览器里实时完成，<strong>不会上传问题</strong>，也没有调用外部大模型 API；回答由知识库原文与模板组织，适合快速了解「稳稳C9 做过什么」。</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="ask-shell" data-reveal>
+        <div class="ask-chat">
+          <div class="ask-chat__head">
+            <div class="ask-avatar" aria-hidden="true">W<i></i></div>
+            <div class="ask-chat__who">
+              <strong>稳稳 RAG 助手</strong>
+              <span>纯前端 · 本地检索演示 · 回答附来源</span>
+            </div>
+            <span class="ask-chat__badge"><i></i>ONLINE · 本地运行</span>
+          </div>
+          <div class="ask-messages" id="ask-messages" role="log" aria-live="polite" aria-label="对话记录">
+            <div class="ask-msg">
+              <div class="ask-msg__icon" aria-hidden="true">W</div>
+              <div class="ask-msg__bubble">
+                <p><strong>你好，我是稳稳C9 的 RAG 分身。</strong></p>
+                <p>你可以问我关于稳稳的项目经历、RAG 与 Agentic RAG 的设计取舍、JEPA 世界模型、ComfyUI 工作流、深圳骑行路线，或者怎么联系合作。我会先检索知识库，再带着来源回答你。</p>
+              </div>
+            </div>
+          </div>
+          <div class="ask-suggestions" id="ask-suggestions" aria-label="推荐问题">
+            {suggestedQuestions.map((q) => (
+              <button class="ask-suggestion" type="button" data-ask-suggestion={q}>{q}</button>
+            ))}
+          </div>
+          <form class="ask-form" id="ask-form" autocomplete="off">
+            <label for="ask-input" class="skip-link" style="position:absolute;left:-9999px">输入你的问题</label>
+            <input id="ask-input" name="q" type="text" maxlength="200" placeholder="比如：RAG 简历项目是怎么设计的？" />
+            <button type="submit" id="ask-submit">发送 <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="ask-disclaimer">演示版：检索与引用可复现，回答不是大模型生成。遇到知识库没有的问题会明确拒答；请以原始文章与项目页为准。</div>
+        </div>
+
+        <aside class="ask-side">
+          <div class="ask-side__card">
+            <h2>PROFILE / 关于稳稳</h2>
+            <h3>把想法做成<br />会呼吸的界面。</h3>
+            <p>稳稳C9（@wenwenc9），专注 AI 应用、世界模型、视觉工作流与可交互网页。这个助手就是「RAG 简历」作品本身。</p>
+            <div class="ask-side__stats">
+              <div class="ask-side__stat"><strong>{askStats.docs}</strong><span>知识文档 DOCS</span></div>
+              <div class="ask-side__stat"><strong>{askStats.chunks}</strong><span>知识片段 CHUNKS</span></div>
+              <div class="ask-side__stat"><strong>{askStats.questions}</strong><span>推荐问题 QUERIES</span></div>
+              <div class="ask-side__stat"><strong>0 API</strong><span>运行方式 RUNTIME</span></div>
+            </div>
+          </div>
+          <div class="ask-side__card">
+            <h2>KNOWLEDGE BASE / 知识库索引</h2>
+            <div class="ask-kb-list">
+              {kbPreview.map((doc) => (
+                <a class="ask-kb-item" href={doc.href}>
+                  <i></i>
+                  <span>{doc.title}</span>
+                  <b>{doc.source}</b>
+                </a>
+              ))}
+            </div>
+            <p style="margin-top:14px;margin-bottom:0">共 {knowledgeBase.length} 份文档，覆盖个人档案、6 个项目、文章笔记与 6 条骑行路线。回答中的来源徽标可以直接点回原文。</p>
+          </div>
+          <div class="ask-side__card">
+            <h2>HOW IT WORKS / 检索流程</h2>
+            <p style="margin-bottom:8px"><strong style="color:var(--ink)">01 分词</strong> · 中文二元组 + 英文词元，去停用词</p>
+            <p style="margin-bottom:8px"><strong style="color:var(--ink)">02 召回</strong> · 标题 / 标签 / 摘要 / 要点加权打分</p>
+            <p style="margin-bottom:8px"><strong style="color:var(--ink)">03 融合</strong> · 稀有词权重更高，Top 3 进入上下文</p>
+            <p style="margin-bottom:0"><strong style="color:var(--ink)">04 生成</strong> · 阈值不足时拒答，否则按原文组织并附引用</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import "../scripts/ask-wen";
+  </script>
+</BaseLayout>

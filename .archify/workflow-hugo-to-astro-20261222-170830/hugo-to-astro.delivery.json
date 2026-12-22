@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "35cb72a6-fe26-4de1-9186-eb4d2268a180",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\code_work\\AI\\github_blog_work\\.archify\\workflow-hugo-to-astro-20261222-170830\\candidate.json",
+  "output": "D:\\code_work\\AI\\github_blog_work\\.archify\\workflow-hugo-to-astro-20261222-170830\\hugo-to-astro.html",
+  "specification": {
+    "sha256": "8dfe075ea06b8e47eca766adea3282264112950301458f62d39309da748eb74c",
+    "bytes": 4600
+  },
+  "artifact": {
+    "sha256": "a493c10e0bffdb3b5f6a25daa7a1955609e62667f302496ca88020c19e716456",
+    "bytes": 939844
+  }
+}

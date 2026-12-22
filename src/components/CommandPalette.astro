@@ -1,0 +1,33 @@
+---
+---
+
+<dialog class="command-dialog" id="command-palette" aria-label="搜索全站">
+  <div class="command-panel">
+    <div class="command-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.2-3.2"></path>
+      </svg>
+      <input
+        id="command-input"
+        type="search"
+        placeholder="搜索文章、作品、路线与页面…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="搜索关键词"
+        aria-controls="command-results"
+      />
+      <kbd>ESC</kbd>
+    </div>
+    <div class="command-results" id="command-results" role="listbox" aria-label="搜索结果"></div>
+    <div class="command-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span class="command-foot__hint">也可以直接问 <a href="/ask/">RAG 助手 →</a></span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import "../scripts/command-palette";
+</script>

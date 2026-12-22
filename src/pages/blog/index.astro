@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { getPublishedPosts } from "../../lib/utils";
+
+const posts = await getPublishedPosts();
+const categories = ["全部", ...Array.from(new Set(posts.map((post) => post.data.category)))];
+---
+
+<BaseLayout
+  title="文章"
+  description="稳稳C9 的造物笔记：JEPA 世界模型、Agentic RAG、ComfyUI 工作流、深圳骑行路书与前端设计工程。"
+  navKey="blog"
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-reveal>FIELD NOTES · {String(posts.length).padStart(2, "0")} ARTICLES</span>
+      <h1 data-reveal style="--reveal-delay:70ms">边做边想，<br /><em>把过程写下来。</em></h1>
+      <p data-reveal style="--reveal-delay:140ms">
+        长文只写两种：一种是我真的动手做过、踩过坑的技术笔记；另一种是走过、骑过之后想认真记下来的城市观察。没有速成标题，只有可复现的细节。
+      </p>
+      <div class="page-hero__rule" data-reveal style="--reveal-delay:210ms">
+        <span>AI LAB · CYCLING · DESIGN ENGINEERING</span>
+        <span>UPDATED 2026.12</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="blog-list-section">
+    <div class="container">
+      <div class="blog-toolbar">
+        <div class="filter-pills" role="group" aria-label="按分类筛选文章">
+          {categories.map((category, index) => (
+            <button class:list={["filter-pill", { "is-active": index === 0 }]} type="button" data-blog-filter={category === "全部" ? "all" : category} aria-pressed={index === 0 ? "true" : "false"}>
+              {category}
+            </button>
+          ))}
+        </div>
+        <label class="blog-search">
+          <span class="sr-only">搜索文章</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.2-3.2"></path>
+          </svg>
+          <input id="blog-search-input" type="search" placeholder="搜索标题、摘要或标签…" autocomplete="off" />
+        </label>
+      </div>
+      <div class="blog-count" id="blog-count" aria-live="polite">共 {posts.length} 篇文章 · 全部分类</div>
+      <div class="blog-list" id="blog-list">
+        {posts.map((post, index) => (
+          <div
+            class="blog-list__item"
+            data-blog-item
+            data-category={post.data.category}
+            data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(" ")} ${post.data.category}`}
+          >
+            <PostCard post={post} index={index} />
+          </div>
+        ))}
+      </div>
+      <div class="blog-empty" id="blog-empty" hidden>
+        <strong>没有找到匹配的文章</strong>
+        换一个关键词，或者点「全部」看看所有笔记。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+    import "../../scripts/blog-filter";
+</script>

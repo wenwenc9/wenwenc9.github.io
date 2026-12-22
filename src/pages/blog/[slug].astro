@@ -1,0 +1,129 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedPosts, formatDate, categoryColors } from "../../lib/utils";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const posts = await getPublishedPosts();
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const { data } = post;
+const color = categoryColors[data.category] ?? { bg: "#e8e1d0", fg: "#34382f" };
+const currentIndex = posts.findIndex((p) => p.id === post.id);
+const newer = currentIndex > 0 ? posts[currentIndex - 1] : null;
+const older = currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const publishedISO = data.pubDate.toISOString();
+const modifiedISO = (data.updatedDate ?? data.pubDate).toISOString();
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.cover}
+  navKey="blog"
+  readingProgress
+  article={{
+    publishedTime: publishedISO,
+    modifiedTime: modifiedISO,
+    section: data.category,
+    tags: data.tags,
+  }}
+>
+  <article class="article-shell">
+    <header class="article-hero">
+      <div class="container">
+        <nav class="article-breadcrumb" aria-label="面包屑" data-reveal>
+          <a href="/">首页</a><span>/</span><a href="/blog/">文章</a><span>/</span><span>{data.category}</span>
+        </nav>
+        <div class="article-meta" data-reveal>
+          <span class="post-card__cat" style={`--cat-bg:${color.bg};--cat-fg:${color.fg}`}>{data.category}</span>
+          <span>{formatDate(data.pubDate)}</span>
+          <span>·</span>
+          <span>{data.readingTime}</span>
+        </div>
+        <h1 data-reveal style="--reveal-delay:70ms">{data.title}</h1>
+        <p class="article-hero__desc" data-reveal style="--reveal-delay:120ms">{data.description}</p>
+        <div class="article-meta" data-reveal style="--reveal-delay:170ms">
+          <span>BY 稳稳C9 / @wenwenc9</span>
+          <span>·</span>
+          <span>UPDATED {new Date(modifiedISO).toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" }).replace(/\//g, ".")}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <figure class="article-cover" data-reveal>
+        <img src={data.cover} alt={`${data.title} 封面`} width="1200" height="800" fetchpriority="high" />
+      </figure>
+
+      <div class="article-layout">
+        <div class="article-body">
+          <div class="prose" id="article-content">
+            <Content />
+          </div>
+
+          <footer class="article-end">
+            <div class="article-end__label">TAGS / 关键词</div>
+            <div class="article-end__actions">
+              <div class="tag-row">
+                {data.tags.map((tag) => <span class="chip">{tag}</span>)}
+              </div>
+              <div class="article-end__buttons">
+                <button class="btn btn--ghost btn--sm" type="button" data-copy-link>复制文章链接</button>
+                <a class="btn btn--ghost btn--sm" href="/blog/">全部文章</a>
+              </div>
+            </div>
+          </footer>
+
+          {(newer || older) && (
+            <nav class="article-next" aria-label="上一篇与下一篇">
+              {newer ? (
+                <a href={`/blog/${newer.id}/`}>
+                  <span>← NEWER / 更新的一篇</span>
+                  <strong>{newer.data.title}</strong>
+                </a>
+              ) : <span />}
+              {older ? (
+                <a href={`/blog/${older.id}/`}>
+                  <span>OLDER / 更早的一篇 →</span>
+                  <strong>{older.data.title}</strong>
+                </a>
+              ) : <span />}
+            </nav>
+          )}
+
+          <div class="article-cta">
+            <div>
+              <strong>读完有疑问？试试直接问我的 RAG 助手</strong>
+              <span>它会在这篇文章与站内知识里找依据，并告诉你每个结论来自哪里。</span>
+            </div>
+            <a class="btn btn--ink" href="/ask/">去问一问 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        {tocItems.length > 0 && (
+          <aside class="article-toc" id="article-toc" aria-label="文章目录">
+            <div class="article-toc__title">ON THIS PAGE</div>
+            <ol>
+              {tocItems.map((h) => (
+                <li class:list={["toc-l" + h.depth]}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+            <a class="article-toc__back" href="/blog/">← 返回文章列表</a>
+          </aside>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  import "../../scripts/article";
+</script>

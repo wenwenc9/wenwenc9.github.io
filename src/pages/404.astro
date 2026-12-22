@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="404 · 这条路线还没修通" description="你访问的页面不存在，回到首页或文章列表继续逛逛。" noindex>
+  <section class="not-found">
+    <div class="container">
+      <div class="not-found__code" data-reveal>4<span>0</span>4</div>
+      <h1 data-reveal style="--reveal-delay:70ms">这条路线，还没修通。</h1>
+      <p data-reveal style="--reveal-delay:140ms">
+        可能是链接写错了、文章搬家了，或者它只是我脑子里还没落地的想法。你可以回首页，也可以让 RAG 助手帮你找找。
+      </p>
+      <div class="not-found__actions" data-reveal style="--reveal-delay:210ms">
+        <a class="btn btn--primary" href="/">回到首页 <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/blog/">翻翻文章</a>
+        <a class="btn btn--ghost" href="/ask/">问问 RAG 助手</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

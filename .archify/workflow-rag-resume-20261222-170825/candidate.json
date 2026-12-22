@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "RAG 简历 · 浏览器内检索管线",
+    "subtitle": "纯前端分词、召回、融合与证据门控，不向外部 API 发送问题",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-rag-resume-20261222-170825/rag-resume.html"
+  },
+  "lanes": [
+    { "id": "input", "label": "输入与分词" },
+    { "id": "recall", "label": "召回与打分" },
+    { "id": "gate", "label": "融合与门控", "variant": "exception" },
+    { "id": "output", "label": "回答与引用" }
+  ],
+  "phases": [
+    { "id": "ingest", "label": "问题理解", "fromCol": 0, "toCol": 1 },
+    { "id": "retrieve", "label": "召回与打分", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "respond", "label": "门控、生成与溯源", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["query", "normalize", "index", "score", "gate", "topk", "compose"],
+  "nodes": [
+    { "id": "query", "lane": "input", "col": 0, "type": "frontend", "label": "用户问题", "sublabel": "中英文自然语言", "width": 120 },
+    { "id": "normalize", "lane": "input", "col": 1, "type": "backend", "label": "清洗与分词", "sublabel": "中文 bigram + 英文词元", "width": 132 },
+    { "id": "kb", "lane": "input", "col": 2, "type": "database", "label": "个人知识库", "sublabel": "项目 · 文章 · 骑行路书", "width": 142 },
+    { "id": "index", "lane": "recall", "col": 2, "type": "database", "label": "字段索引", "sublabel": "标题 · 标签 · 摘要 · 原文", "width": 150 },
+    { "id": "score", "lane": "recall", "col": 3, "type": "backend", "label": "加权打分", "sublabel": "IDF × 字段权重 × Boost", "width": 146 },
+    { "id": "gate", "lane": "gate", "col": 4, "type": "security", "label": "相关性门控", "sublabel": "低于阈值 → 拒答", "tag": "不编造", "width": 132 },
+    { "id": "refuse", "lane": "gate", "col": 5, "type": "security", "label": "拒答并提示范围", "sublabel": "建议换问法或看档案页", "width": 142 },
+    { "id": "topk", "lane": "recall", "col": 4, "type": "backend", "label": "Top-K 证据组装", "sublabel": "去重 · 多样性 · 多文档综合", "width": 140 },
+    { "id": "compose", "lane": "output", "col": 5, "type": "frontend", "label": "回答 + 来源徽标", "sublabel": "模板化组织 · 引用可点击回原文", "width": 152 }
+  ],
+  "edges": [
+    { "id": "ask", "from": "query", "to": "normalize", "label": "原始问题", "variant": "emphasis" },
+    { "id": "tokens", "from": "normalize", "to": "index", "label": "查询词元", "variant": "emphasis" },
+    { "id": "kb-index", "from": "kb", "to": "index", "label": "建索引", "variant": "dashed" },
+    { "id": "candidates", "from": "index", "to": "score", "label": "候选文档", "variant": "emphasis" },
+    { "id": "scored", "from": "score", "to": "gate", "label": "分数 + Top 3", "variant": "emphasis" },
+    { "id": "reject", "from": "gate", "to": "refuse", "label": "分数不足", "variant": "security", "role": "error" },
+    { "id": "accept", "from": "gate", "to": "topk", "label": "通过", "variant": "emphasis" },
+    { "id": "context", "from": "topk", "to": "compose", "label": "证据上下文 + 来源元数据", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "检索策略", "items": ["中文按二元组切分，保留英文术语与型号（JEPA、ComfyUI、Agentic RAG）", "标题与标签权重最高，摘要次之，正文按出现频次封顶"] },
+    { "dot": "rose", "title": "可信边界", "items": ["分数低于阈值直接拒答，不调用外部大模型补写", "每条回答都展示引用来源与相对匹配度"] },
+    { "dot": "amber", "title": "演示版取舍", "items": ["回答由知识库原文与模板组织，不是 LLM 生成", "真实产品可替换为向量库 + Cross-Encoder + LLM"] }
+  ]
+}

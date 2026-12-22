@@ -1,0 +1,143 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/noto-sans-sc";
+import "@fontsource-variable/noto-serif-sc";
+import "../styles/global.css";
+import "../styles/pages.css";
+import "../styles/labs.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CommandPalette from "../components/CommandPalette.astro";
+import { SITE, type NavKey } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  navKey?: NavKey;
+  noindex?: boolean;
+  readingProgress?: boolean;
+  article?: {
+    publishedTime?: string;
+    modifiedTime?: string;
+    section?: string;
+    tags?: string[];
+  };
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = "/og-cover.jpg",
+  navKey,
+  noindex = false,
+  readingProgress = false,
+  article,
+  bodyClass = "",
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · 把想法做成会呼吸的界面`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "稳稳C9",
+  alternateName: "wenwenc9",
+  url: SITE.url,
+  image: new URL("/brand/avatar.svg", SITE.url).href,
+  sameAs: [SITE.github],
+  knowsAbout: ["RAG", "Agentic RAG", "JEPA", "ComfyUI", "Astro", "深圳骑行"],
+};
+
+const articleLd = article
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: title,
+      description,
+      image: ogImage,
+      datePublished: article.publishedTime,
+      dateModified: article.modifiedTime ?? article.publishedTime,
+      articleSection: article.section,
+      keywords: article.tags?.join(", "),
+      author: { "@type": "Person", name: "稳稳C9", url: SITE.url },
+      mainEntityOfPage: canonical,
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="稳稳C9" />
+    <meta name="keywords" content={SITE.keywords.join(", ")} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f3efe3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e110e" media="(prefers-color-scheme: dark)" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="稳稳C9 · 文章 RSS" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:site_name" content="稳稳C9 · Field Notes & AI Lab" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="稳稳C9 · 把想法做成会呼吸的界面" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {article?.publishedTime && <meta property="article:published_time" content={article.publishedTime} />}
+    {article?.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime} />}
+    {article?.section && <meta property="article:section" content={article.section} />}
+    {article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          var saved = localStorage.getItem("wenwenc9-theme");
+          var theme = saved === "light" || saved === "dark"
+            ? saved
+            : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          d.setAttribute("data-theme", theme);
+        } catch (e) {
+          d.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    {articleLd && <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    {readingProgress && <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>}
+    <Header navKey={navKey} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <CommandPalette />
+    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
