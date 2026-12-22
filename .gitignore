@@ -1,0 +1,16 @@
+# Hugo build output
+/public/
+/resources/_gen/
+
+# Local tools and caches
+/.tools/
+.hugo_build.lock
+.cache/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
