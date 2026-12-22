@@ -77,12 +77,12 @@ export const GET: APIRoute = async () => {
       keywords: "comfyui 工作流 节点 采样器 提示词 工作台 lab 生图 种子",
     },
     {
-      title: "RAG 简历问答（示例）",
+      title: "RAG 问答示例",
       description: "一个纯前端的检索问答示例，回答附带来源引用，知识库没有的内容会拒答。",
       href: "/ask/",
       kind: "互动",
       group: "PLAY",
-      keywords: "rag 问答 示例 简历 知识库 提问 联系 关于 稳稳 wenwenc9 ask",
+      keywords: "rag 问答 示例 检索 知识库 来源引用 提问 联系 关于 稳稳 wenwenc9 ask",
     },
     {
       title: "深圳骑行路线",
@@ -93,12 +93,12 @@ export const GET: APIRoute = async () => {
       keywords: "深圳 骑行 路线 地图 gpx 路书 西丽湖 深圳湾 前海 石岩湖 光明 盐田",
     },
     {
-      title: "简历与示例",
-      description: "浏览示例简历与项目页面的列表。",
+      title: "示例页面",
+      description: "浏览示例页面与互动页面的列表。",
       href: "/work/",
       kind: "页面",
       group: "PAGE",
-      keywords: "简历 示例 项目 全部 work",
+      keywords: "示例 页面 互动 全部 work",
     },
     {
       title: "全部文章",

@@ -50,7 +50,7 @@ function initAsk(form: HTMLFormElement, input: HTMLInputElement, messages: HTMLE
     if (q.includes("jepa") && doc.id === "jepa") boost += 8;
     if (q.includes("comfyui") && doc.id === "comfyui") boost += 10;
     if (q.includes("comfyui") && doc.id === "comfyui-lab") boost += 6;
-    if (q.includes("简历") && q.includes("rag") && doc.id === "rag-resume") boost += 9;
+    if (q.includes("rag") && (q.includes("问答") || q.includes("示例") || q.includes("简历")) && doc.id === "rag-resume") boost += 9;
     if (q.includes("astro") && doc.id === "astro-rebuild") boost += 8;
     return boost;
   }
@@ -155,7 +155,7 @@ function initAsk(form: HTMLFormElement, input: HTMLInputElement, messages: HTMLE
 
     if (!top || score < 8.5) {
       return {
-        html: `<p><strong>这个问题知识库里没有足够的信息，我不能编造答案。</strong></p><p>当前示例知识库的范围是：博客简介与示例项目、RAG / Agentic RAG、JEPA、ComfyUI、深圳骑行路线，以及博客改造复盘。你可以换一种问法，或直接去 <a href="/about/" style="text-decoration:underline">关于页</a> / <a href="/work/" style="text-decoration:underline">简历与示例页</a> 看看。</p>`,
+        html: `<p><strong>这个问题知识库里没有足够的信息，我不能编造答案。</strong></p><p>当前示例知识库的范围是：博客简介与示例页面、RAG / Agentic RAG、JEPA、ComfyUI、深圳骑行路线，以及博客改造复盘。你可以换一种问法，或直接去 <a href="/about/" style="text-decoration:underline">关于页</a> / <a href="/work/" style="text-decoration:underline">示例页面</a> 看看。</p>`,
         sources: [],
       };
     }

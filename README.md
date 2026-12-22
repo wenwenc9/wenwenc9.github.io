@@ -6,7 +6,7 @@
 - 源码仓库：<https://github.com/wenwenc9/wenwenc9.github.io>
 - 旧版（Hugo + PaperMod）保留在 `backup/hugo-papermod` 分支，`main` 使用 Astro 7 静态站点。
 
-> 说明：站内简历、项目页面、部分骑行路线与配图目前是示例或示意内容，不代表真实履历、实测数据或实拍照片；互动页面中的 RAG、JEPA 与 ComfyUI 均为前端演示，不调用真实大模型或本地服务。
+> 说明：站内示例页面、部分骑行路线与配图目前是示例或示意内容，不代表真实履历、实测数据或实拍照片；互动页面中的 RAG、JEPA 与 ComfyUI 均为前端演示，不调用真实大模型或本地服务。
 
 ![稳稳C9 的博客分享封面](public/og-cover.jpg)
 
@@ -18,8 +18,8 @@
 | `/blog/`、`/blog/<slug>/` | 4 篇文章，支持分类筛选、关键词过滤、阅读进度、目录高亮与复制链接 |
 | `/lab/` | JEPA 遮挡小实验（12×12 教学示意）与 ComfyUI 节点工作台（节点拖拽、连线、预设与确定性示意出图） |
 | `/cycling/` | 6 条深圳骑行路线整理（示例内容）：地图、难度筛选、GPX 示意下载与概念插画 |
-| `/ask/` | RAG 简历问答（示例）：在浏览器里做本地检索，回答带可点击来源，支持拒答 |
-| `/work/`、`/work/<slug>/` | 6 个示例简历/项目页面：RAG 问答、Agentic RAG、JEPA、ComfyUI、深圳骑行、Astro 改造 |
+| `/ask/` | RAG 问答示例：在浏览器里做本地检索，回答带可点击来源，支持拒答 |
+| `/work/`、`/work/<slug>/` | 6 个示例页面：RAG 问答、Agentic RAG、JEPA、ComfyUI、深圳骑行、Astro 改造 |
 | `/archify/` | 3 张由 Archify 生成并导出的交互式架构图 |
 | `/about/` | 简短的博客说明与 GitHub 联系方式 |
 | `/search-index.json`、`/rss.xml`、`/sitemap-index.xml` | 全站搜索索引、RSS 与站点地图 |
@@ -91,7 +91,7 @@ draft: false
 
 ### 示例页面与知识库
 
-- 示例简历/项目：`src/content/projects/*.md`（title、subtitle、description、year、role、category、tags、cover、accent、order、status、demo、metrics）。
+- 示例页面：`src/content/projects/*.md`（title、subtitle、description、year、role、category、tags、cover、accent、order、status、demo、metrics）。
 - RAG 问答示例知识库：`src/data/knowledge.ts`。修改简介、示例项目要点、文章摘要或问答文案都在这里；检索在 `src/scripts/ask-wen.ts` 内完成。
 - 全站搜索索引：`src/pages/search-index.json.ts`，会聚合知识库、文章、示例页面和固定页面入口。
 - 骑行路线数据：`src/data/cycling.ts`（距离、耗时、难度、起终点、亮点、注意事项等）；页面与 GPX 示意下载共用这份数据。替换成真实路线前请核对官方信息。
@@ -108,7 +108,7 @@ draft: false
 
 - **JEPA 遮挡小实验**：纯前端教学示意，网格 12×12，模拟块状/随机遮挡、上下文比例、目标块数量与「示意损失」，**不是 I-JEPA 模型训练或推理**。
 - **ComfyUI 节点工作台**：可添加/删除节点、拖动摆放、连接端口、调整 steps/cfg/denoise/seed/sampler、切换预设；点击「运行」后用 Canvas 生成确定性的**示意画作**，可导出 PNG。**不会连接本地或远程 ComfyUI**。
-- **RAG 简历问答（示例）**：在浏览器内完成中文二元组 + 英文词元检索、字段加权、查询增强与模板化回答；页面上的文档数/片段数/推荐问题/0 API 等均为本地演示指标。**不是大模型生成，也没有向量数据库**。需要真实 LLM 时，可在保留来源引用 UI 的前提下把 `retrieve()` 后的回答生成替换为服务端接口。
+- **RAG 问答示例**：在浏览器内完成中文二元组 + 英文词元检索、字段加权、查询增强与模板化回答；页面上的文档数/片段数/推荐问题/0 API 等均为本地演示指标。**不是大模型生成，也没有向量数据库**。需要真实 LLM 时，可在保留来源引用 UI 的前提下把 `retrieve()` 后的回答生成替换为服务端接口。
 - **骑行路线**：路线数据为示例整理，出发前请以官方公告、天气与现场交通管制为准；GPX 文件由路线文字示意生成，**不是实测 GPS 轨迹**，仅用于演示下载交互。
 
 ## Archify 架构图

@@ -18,7 +18,6 @@ export const NAV = [
   { label: "文章", href: "/blog/", key: "blog" },
   { label: "骑行", href: "/cycling/", key: "cycling" },
   { label: "互动", href: "/lab/", key: "lab" },
-  { label: "简历", href: "/work/", key: "work" },
   { label: "关于", href: "/about/", key: "about" },
 ] as const;
 

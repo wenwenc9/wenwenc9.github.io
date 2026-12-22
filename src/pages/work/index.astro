@@ -7,16 +7,16 @@ const projects = await getProjects();
 ---
 
 <BaseLayout
-  title="简历与示例"
-  description="示例简历与项目页面，用来展示博客的页面形式；目前不代表真实工作履历。"
-  navKey="work"
+  title="示例页面"
+  description="几个示例页面和互动页面的说明，用来展示博客的页面形式；均为示例内容。"
+  navKey="lab"
 >
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow" data-reveal>简历与示例</span>
-      <h1 data-reveal style="--reveal-delay:70ms">简历与项目<br /><em>（示例内容）</em></h1>
+      <span class="eyebrow" data-reveal>示例页面</span>
+      <h1 data-reveal style="--reveal-delay:70ms">示例页面<br /><em>（示例内容）</em></h1>
       <p data-reveal style="--reveal-delay:140ms">
-        这一页放的是示例简历和几个项目/互动页面的说明，用来展示博客的形式，<strong>不代表真实工作履历</strong>。后续会按实际情况替换成真实内容。
+        这一页放的是几个示例页面和互动页面的说明，用来展示博客的页面形式，均为<strong>示例内容</strong>。后续会按实际情况替换成真实内容。
       </p>
       <div class="page-hero__rule" data-reveal style="--reveal-delay:210ms">
         <span>{String(projects.length).padStart(2, "0")} 个示例页面</span>
@@ -42,7 +42,7 @@ const projects = await getProjects();
       <div class="article-cta" data-reveal>
         <div>
           <strong>想看看检索问答长什么样？</strong>
-          <span>可以打开 RAG 简历问答示例，里面用的是一份示例知识库，回答会附带来源，不确定时也会直接说不知道。</span>
+          <span>可以打开 RAG 问答示例，里面用的是一份示例知识库，回答会附带来源，不确定时也会直接说不知道。</span>
         </div>
         <a class="btn btn--ink" href="/ask/">打开问答示例 <span aria-hidden="true">→</span></a>
       </div>

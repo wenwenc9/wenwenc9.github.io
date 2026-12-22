@@ -6,15 +6,15 @@ const kbPreview = knowledgeBase.slice(0, 9);
 ---
 
 <BaseLayout
-  title="RAG 简历问答（示例）"
-  description="一个纯前端的 RAG 简历问答示例：用示例知识库演示浏览器内分词检索、打分与来源引用；知识库没有的内容会明确说不知道。"
+  title="RAG 问答示例"
+  description="一个纯前端的 RAG 问答示例：用示例知识库演示浏览器内分词检索、打分与来源引用；知识库没有的内容会明确说不知道。"
   navKey="lab"
 >
   <section class="lab-page-hero">
     <div class="container">
-      <span class="eyebrow">互动示例 · RAG 简历问答</span>
-      <h1>RAG 简历问答<br /><em>（示例）</em></h1>
-      <p>这是一个纯前端的检索问答演示：用一份示例知识库展示分词、打分、引用与拒答的流程。它不是真实简历，回答也不是大模型生成的。</p>
+      <span class="eyebrow">互动示例 · RAG 问答</span>
+      <h1>RAG 问答示例<br /><em>（示例数据）</em></h1>
+      <p>这是一个纯前端的检索问答演示：用一份示例知识库展示分词、打分、引用与拒答的流程。回答由前端模板生成，不是大模型输出。</p>
       <div class="lab-note">
         <b>透明说明</b>
         <span>检索、打分、引用与拒答都在你的浏览器里实时完成，<strong>不会上传问题</strong>，也没有调用外部大模型 API；回答由示例知识库原文与模板组织，仅用于演示检索流程。</span>
@@ -38,7 +38,7 @@ const kbPreview = knowledgeBase.slice(0, 9);
             <div class="ask-msg">
               <div class="ask-msg__icon" aria-hidden="true">W</div>
               <div class="ask-msg__bubble">
-                <p><strong>你好，这是一个 RAG 简历问答示例。</strong></p>
+                <p><strong>你好，这是一个 RAG 问答示例。</strong></p>
                 <p>可以问我示例知识库里的项目设计、技术概念、深圳骑行路线或联系信息。我会先检索原文，再按来源组织回答；知识库里没有的内容会直接说不知道。</p>
               </div>
             </div>
@@ -50,7 +50,7 @@ const kbPreview = knowledgeBase.slice(0, 9);
           </div>
           <form class="ask-form" id="ask-form" autocomplete="off">
             <label for="ask-input" class="skip-link" style="position:absolute;left:-9999px">输入你的问题</label>
-            <input id="ask-input" name="q" type="text" maxlength="200" placeholder="比如：RAG 简历项目是怎么设计的？" />
+            <input id="ask-input" name="q" type="text" maxlength="200" placeholder="比如：RAG 问答示例是怎么设计的？" />
             <button type="submit" id="ask-submit">发送 <span aria-hidden="true">↗</span></button>
           </form>
           <div class="ask-disclaimer">演示版：检索与引用可复现，回答不是大模型生成。遇到知识库没有的问题会明确拒答；请以原始文章与项目页为准。</div>

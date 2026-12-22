@@ -16,7 +16,7 @@ const { data } = project;
 const index = projects.findIndex((p) => p.id === project.id);
 const next = projects[(index + 1) % projects.length];
 const archifyMap: Record<string, { src: string; title: string }> = {
-  "rag-resume": { src: "/archify/rag-resume.html", title: "RAG 简历 · 浏览器内检索管线" },
+  "rag-resume": { src: "/archify/rag-resume.html", title: "RAG 问答示例 · 浏览器内检索管线" },
   "agentic-rag": { src: "/archify/agentic-rag.html", title: "Agentic RAG · 多跳检索与证据闭环" },
   "astro-rebuild": { src: "/archify/hugo-to-astro.html", title: "从 Hugo 到 Astro · 博客改版发布流水线" },
 };
@@ -30,13 +30,13 @@ const demoIsExternal = data.demo?.href.startsWith("http");
   title={data.title}
   description={data.description}
   image={data.cover}
-  navKey="work"
+  navKey="lab"
 >
   <article class="project-shell">
     <header class="project-hero">
       <div class="container">
         <nav class="article-breadcrumb" aria-label="面包屑" data-reveal>
-          <a href="/">首页</a><span>/</span><a href="/work/">作品</a><span>/</span><span>{data.title}</span>
+          <a href="/">首页</a><span>/</span><a href="/work/">示例页面</a><span>/</span><span>{data.title}</span>
         </nav>
         <div class="project-hero__grid">
           <div class="project-hero__copy" data-reveal>
@@ -133,7 +133,7 @@ const demoIsExternal = data.demo?.href.startsWith("http");
             </div>
             <div class="project-aside__card">
               <h3>KEEP EXPLORING</h3>
-              <p style="font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 12px">看看下一个示例页面，或者打开 RAG 简历问答示例。</p>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 12px">看看下一个示例页面，或者打开 RAG 问答示例。</p>
               <a class="btn btn--ghost btn--sm" href={`/work/${next.id}/`} style="margin-bottom:8px">下一个：{next.data.title} →</a>
               <a class="btn btn--primary btn--sm" href="/ask/">打开问答示例 →</a>
             </div>
